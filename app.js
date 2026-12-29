@@ -159,6 +159,11 @@
     appLie: 'fairway',
     appTraj: 'pitch',
     appGreenSlope: 'flat',
+    appSideFlow: 'C',
+    appSideLevel: 2,
+    appToe: 'flat',
+    appWindDir: 'NONE',
+    appWindSpeed: 0,
     fwDist: 145,
     fwElev: 0,
     fwWindDir: 'NONE',
@@ -485,8 +490,148 @@
       `;
     }).join('');
 
+    // ===== 어프로치 방향키 화면 돌리기 계산 (양수 = 화면 오른쪽 회전, 음수 = 화면 왼쪽 회전) =====
+    // 1) 그린 격자 흐름: 점이 왼쪽(L)으로 흐르면 높은 오른쪽(+)으로 돌리기
+    const flowSign = state.appSideFlow === 'L' ? 1 : (state.appSideFlow === 'R' ? -1 : 0);
+    const levelBase = { 1: 0.7, 2: 1.5, 3: 2.5 }[state.appSideLevel] || 1.5;
+    const rollScale = Math.min(1.6, Math.max(0.35, estRoll / 5.0));
+    const flowAimRight = flowSign * levelBase * rollScale;
+
+    // 2) 발끝 경사: 발끝 오르막(공이 높음) -> 좌출발(훅) -> 화면 오른쪽(+) 돌리기
+    const plateMult = state.brand === 'kakao_quantum' ? 1.12 : 1.0;
+    const toeMag = Math.min(3.5, Math.max(0.8, dist * 0.045)) * plateMult;
+    const toeAimRight = state.appToe === 'up' ? toeMag : (state.appToe === 'down' ? -toeMag : 0);
+
+    // 3) 횡풍: 우측풍(R, ←) -> 공이 왼쪽 밀림 -> 화면 오른쪽(+) 돌리기
+    const windSign = state.appWindDir === 'R' ? 1 : (state.appWindDir === 'L' ? -1 : 0);
+    const appWSpd = state.appWindDir === 'NONE' ? 0 : state.appWindSpeed;
+    const windHeightFactor = dist < 18 ? 0.35 : 1.0;
+    const windAimRight = windSign * appWSpd * (dist / 100) * 1.3 * windHeightFactor;
+
+    // 4) 오픈페이스(띄우기/벙커) 자동 보정: 페이스 열면 우측 출발 -> 화면 왼쪽(-) 돌리기
+    const openBase = state.appLie === 'bunker' ? -1.4 : (state.appTraj === 'lob' ? -1.0 : 0);
+    const openAimRight = openBase * Math.min(1.25, Math.max(0.7, dist / 25));
+
+    const totalAimRight = flowAimRight + toeAimRight + windAimRight + openAimRight;
+    const roundedAim = Math.round(totalAimRight * 2) / 2;
+    const absAim = Math.abs(roundedAim).toFixed(1);
+
+    const badgeEl = document.getElementById('app-aim-badge');
+    const headEl = document.getElementById('app-aim-headline');
+    const subEl = document.getElementById('app-aim-sub');
+
+    if (Math.abs(roundedAim) < 0.25) {
+      badgeEl.textContent = '정면 그대로';
+      headEl.textContent = '돌리지 말고 핀 정면 공략';
+      headEl.style.color = 'var(--text)';
+      subEl.textContent = '방향키 건드리지 말고 매트 정면으로 똑바로 스윙하세요';
+    } else if (roundedAim > 0) {
+      badgeEl.textContent = `우측 ${absAim}칸 (${absAim}m)`;
+      headEl.textContent = `▶ 오른쪽으로 ${absAim}칸 돌리기`;
+      headEl.style.color = 'var(--emerald)';
+      subEl.textContent = `방향키 ▶ 눌러 깃발이 중앙선 왼쪽 ${absAim}칸에 오게 맞춘 뒤 똑바로 치세요`;
+    } else {
+      badgeEl.textContent = `좌측 ${absAim}칸 (${absAim}m)`;
+      headEl.textContent = `◀ 왼쪽으로 ${absAim}칸 돌리기`;
+      headEl.style.color = 'var(--sand)';
+      subEl.textContent = `방향키 ◀ 눌러 깃발이 중앙선 오른쪽 ${absAim}칸에 오게 맞춘 뒤 똑바로 치세요`;
+    }
+
+    const fmtPart = (label, v) => {
+      if (Math.abs(v) < 0.1) return null;
+      return `${label} ${v > 0 ? '우+' : '좌-'}${Math.abs(v).toFixed(1)}`;
+    };
+    const parts = [
+      fmtPart('그린', flowAimRight),
+      fmtPart('발끝', toeAimRight),
+      fmtPart('바람', windAimRight),
+      fmtPart('오픈', openAimRight)
+    ].filter(Boolean);
+    document.getElementById('app-aim-breakdown').textContent = parts.length ? parts.join(' · ') : '보정 요소 없음 (정면)';
+
+    // Controls active state
+    document.querySelectorAll('.app-flow-btn').forEach(btn => {
+      btn.dataset.active = String(btn.dataset.appFlow === state.appSideFlow);
+    });
+    const lvlRow = document.getElementById('app-flow-level-row');
+    lvlRow.hidden = state.appSideFlow === 'C';
+    document.querySelectorAll('.app-flow-lvl-btn').forEach(btn => {
+      btn.dataset.active = String(Number(btn.dataset.flowLvl) === state.appSideLevel);
+    });
+    const flowTextMap = { C: '흐름 없음', L: '점이 왼쪽으로 흐름 → 우측 공략', R: '점이 오른쪽으로 흐름 → 좌측 공략' };
+    document.getElementById('app-flow-val').textContent = flowTextMap[state.appSideFlow] || '흐름 없음';
+
+    document.querySelectorAll('.app-toe-btn').forEach(btn => {
+      btn.dataset.active = String(btn.dataset.appToe === state.appToe);
+    });
+    document.querySelectorAll('.app-wind-btn').forEach(btn => {
+      btn.dataset.active = String(btn.dataset.appWind === state.appWindDir);
+    });
+    const appWindText = state.appWindDir === 'NONE' || appWSpd === 0
+      ? '없음'
+      : `${state.appWindDir === 'L' ? '좌측풍' : '우측풍'} ${appWSpd.toFixed(1)} m/s`;
+    document.getElementById('app-wind-val').textContent = appWindText;
+    const appWindSlider = document.getElementById('app-wind-slider');
+    appWindSlider.value = state.appWindSpeed;
+    updateSliderFill(appWindSlider);
+
+    renderApproachAimSvg(roundedAim, state.appSideFlow);
+
     document.getElementById('app-tip').textContent = b.approachTip;
     renderWedgeMatrix();
+  }
+
+  function renderApproachAimSvg(aimRight, flowDir) {
+    const svg = document.getElementById('app-aim-svg');
+    const cx = 170;
+    const pxPerCell = 24;
+    const clampedAim = Math.max(-5, Math.min(5, aimRight));
+    // 화면을 오른쪽(+)으로 돌리면 깃발은 화면 왼쪽(-)에 보임
+    const flagX = cx - clampedAim * pxPerCell;
+    const pinY = 58;
+
+    let gridLines = '';
+    for (let i = -5; i <= 5; i++) {
+      const gx = cx + i * pxPerCell;
+      const isCenter = i === 0;
+      gridLines += `<line x1="${gx}" y1="12" x2="${gx}" y2="92" stroke="${isCenter ? '#2bd576' : 'rgba(255,255,255,0.08)'}" stroke-width="${isCenter ? 1.8 : 1}" ${isCenter ? 'stroke-dasharray="4 3"' : ''}/>`;
+    }
+
+    let flowArrows = '';
+    if (flowDir === 'L') {
+      flowArrows = `<text x="26" y="84" fill="#5ca8e6" font-size="11" font-family="sans-serif">← 점 흐름</text>`;
+    } else if (flowDir === 'R') {
+      flowArrows = `<text x="252" y="84" fill="#5ca8e6" font-size="11" font-family="sans-serif">점 흐름 →</text>`;
+    }
+
+    const absAim = Math.abs(aimRight).toFixed(1);
+    let spanMarkup = '';
+    if (Math.abs(aimRight) >= 0.25) {
+      const midX = (cx + flagX) / 2;
+      spanMarkup = `
+        <line x1="${flagX}" y1="74" x2="${cx}" y2="74" stroke="#d8b77a" stroke-width="2"/>
+        <circle cx="${flagX}" cy="74" r="2.5" fill="#d8b77a"/>
+        <circle cx="${cx}" cy="74" r="2.5" fill="#d8b77a"/>
+        <text x="${midX}" y="89" text-anchor="middle" fill="#d8b77a" font-size="11.5" font-weight="700" font-family="monospace">${absAim}칸</text>
+      `;
+    }
+
+    svg.innerHTML = `
+      <rect x="8" y="8" width="324" height="88" rx="12" fill="#0d1110" stroke="rgba(255,255,255,0.09)" stroke-width="1"/>
+      <line x1="8" y1="36" x2="332" y2="36" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+      <line x1="8" y1="60" x2="332" y2="60" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+      ${gridLines}
+      ${flowArrows}
+      <!-- 화면 중앙선(내가 칠 방향) -->
+      <circle cx="${cx}" cy="${pinY}" r="5.5" fill="rgba(43,213,118,0.2)" stroke="#2bd576" stroke-width="2"/>
+      <text x="${cx}" y="24" text-anchor="middle" fill="#2bd576" font-size="11" font-weight="700" font-family="sans-serif">정면 스윙선</text>
+      <!-- 빨간 깃발 (화면상 핀 위치) -->
+      <circle cx="${flagX}" cy="${pinY}" r="3.5" fill="#ea6c5d"/>
+      <line x1="${flagX}" y1="${pinY}" x2="${flagX}" y2="${pinY - 24}" stroke="#f3f6f4" stroke-width="2" stroke-linecap="round"/>
+      <polygon points="${flagX},${pinY - 24} ${flagX + 13},${pinY - 19} ${flagX},${pinY - 14}" fill="#ea6c5d"/>
+      ${spanMarkup}
+      <text x="16" y="24" fill="#5f6d65" font-size="10.5" font-family="sans-serif">1칸=1m</text>
+    `;
   }
 
   function renderWedgeMatrix() {
@@ -823,6 +968,43 @@
       saveState();
       renderApproach();
     });
+  });
+  document.querySelectorAll('.app-flow-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.appSideFlow = btn.dataset.appFlow;
+      saveState();
+      renderApproach();
+    });
+  });
+  document.querySelectorAll('.app-flow-lvl-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.appSideLevel = Number(btn.dataset.flowLvl);
+      saveState();
+      renderApproach();
+    });
+  });
+  document.querySelectorAll('.app-toe-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.appToe = btn.dataset.appToe;
+      saveState();
+      renderApproach();
+    });
+  });
+  document.querySelectorAll('.app-wind-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.appWindDir = btn.dataset.appWind;
+      if (state.appWindDir === 'NONE') state.appWindSpeed = 0;
+      else if (state.appWindSpeed === 0) state.appWindSpeed = 3;
+      saveState();
+      renderApproach();
+    });
+  });
+  document.getElementById('app-wind-slider').addEventListener('input', e => {
+    state.appWindSpeed = Number(e.target.value);
+    if (state.appWindSpeed === 0) state.appWindDir = 'NONE';
+    else if (state.appWindDir === 'NONE') state.appWindDir = 'R';
+    saveState();
+    renderApproach();
   });
 
   document.getElementById('fw-dist-slider').addEventListener('input', e => {

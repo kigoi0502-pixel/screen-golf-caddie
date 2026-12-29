@@ -214,6 +214,24 @@
             <div id="app-wedge-recs" class="rec-list"></div>
           </div>
 
+          <div class="divider"></div>
+
+          <!-- 초간단 화면 돌리기(방향키) 도우미 결과 -->
+          <div class="ctrl-group">
+            <div class="aim-header">
+              <span class="aim-title">방향키 화면 돌리기 가이드</span>
+              <span id="app-aim-badge" class="aim-result">정면 그대로</span>
+            </div>
+            <div class="aim-banner">
+              <div>
+                <div id="app-aim-headline" style="font-size:14px;font-weight:700;color:var(--text);">돌리지 말고 핀 정면 공략</div>
+                <div id="app-aim-sub" class="aim-cell-label" style="margin-top:3px;color:var(--text-2);">아래에서 그린 흐름·발끝 경사를 누르면 바로 계산됩니다</div>
+              </div>
+            </div>
+            <svg id="app-aim-svg" viewBox="0 0 340 104" class="mat-svg" aria-label="어프로치 그린 격자 화면 돌리기 시각화"></svg>
+            <div id="app-aim-breakdown" class="meta-pill" style="text-align:center;">그린 0 · 경사 0 · 바람 0</div>
+          </div>
+
           <p id="app-tip" class="tip-note"></p>
         </div>
 
@@ -259,17 +277,59 @@
             <div class="grid-3">
               <button type="button" data-traj="chip" class="traj-btn chip">굴리기</button>
               <button type="button" data-traj="pitch" class="traj-btn chip">표준 피치</button>
-              <button type="button" data-traj="lob" class="traj-btn chip">띄우기</button>
+              <button type="button" data-traj="lob" class="traj-btn chip">띄우기 (오픈)</button>
             </div>
           </div>
 
           <div class="ctrl-group">
-            <span class="ctrl-label">핀 앞 그린 경사</span>
+            <span class="ctrl-label">핀 앞 그린 경사 (앞뒤)</span>
             <div class="grid-3">
               <button type="button" data-gslope="up" class="gslope-btn chip">오르막</button>
               <button type="button" data-gslope="flat" class="gslope-btn chip">평지</button>
               <button type="button" data-gslope="down" class="gslope-btn chip">내리막</button>
             </div>
+          </div>
+
+          <div class="divider"></div>
+
+          <!-- 화면 돌리기 초간단 3단계 입력 -->
+          <div class="ctrl-group">
+            <div class="ctrl-head">
+              <span class="ctrl-label">① 그린 격자 점이 흐르는 방향</span>
+              <span id="app-flow-val" class="section-hint">흐름 없음</span>
+            </div>
+            <div class="grid-3">
+              <button type="button" data-app-flow="L" class="app-flow-btn chip">← 왼쪽 흐름</button>
+              <button type="button" data-app-flow="C" class="app-flow-btn chip">평평함</button>
+              <button type="button" data-app-flow="R" class="app-flow-btn chip">오른쪽 흐름 →</button>
+            </div>
+            <div id="app-flow-level-row" class="grid-3" hidden>
+              <button type="button" data-flow-lvl="1" class="app-flow-lvl-btn chip">약하게 흐름</button>
+              <button type="button" data-flow-lvl="2" class="app-flow-lvl-btn chip">보통 흐름</button>
+              <button type="button" data-flow-lvl="3" class="app-flow-lvl-btn chip">심하게 흐름</button>
+            </div>
+          </div>
+
+          <div class="ctrl-group">
+            <span class="ctrl-label">② 발끝 경사 (플레이트 기울기)</span>
+            <div class="grid-3">
+              <button type="button" data-app-toe="up" class="app-toe-btn chip">발끝 오르막</button>
+              <button type="button" data-app-toe="flat" class="app-toe-btn chip">평지</button>
+              <button type="button" data-app-toe="down" class="app-toe-btn chip">발끝 내리막</button>
+            </div>
+          </div>
+
+          <div class="ctrl-group">
+            <div class="ctrl-head">
+              <span class="ctrl-label">③ 옆바람 (횡풍)</span>
+              <span id="app-wind-val" class="ctrl-readout">없음</span>
+            </div>
+            <div class="grid-3">
+              <button type="button" data-app-wind="L" class="app-wind-btn chip">→ 좌측풍</button>
+              <button type="button" data-app-wind="NONE" class="app-wind-btn chip">바람 없음</button>
+              <button type="button" data-app-wind="R" class="app-wind-btn chip">← 우측풍</button>
+            </div>
+            <input id="app-wind-slider" type="range" min="0" max="10" step="0.5" value="0" class="slider" />
           </div>
         </div>
 

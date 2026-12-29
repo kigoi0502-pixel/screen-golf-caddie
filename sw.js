@@ -1,4 +1,4 @@
-const CACHE_NAME = 'screen-golf-caddie-v1';
+const CACHE_NAME = 'screen-golf-caddie-v2';
 const ASSETS = [
   './',
   './index.html',
