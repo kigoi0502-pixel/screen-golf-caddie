@@ -322,7 +322,7 @@
     document.getElementById('putt-eff-dist').textContent = effDist.toFixed(1);
     document.getElementById('putt-head-est').textContent = `백스트로크 ≈ ${heads.toFixed(1)} 헤드`;
 
-    const signElev = elev >= 0 ? `+${elevAdj.toFixed(1)}` : `${elevAdj.toFixed(1)}`;
+    const signElev = elev >= 0 ? `+${elevAdj.toFixed(2)}` : `${elevAdj.toFixed(2)}`;
     const extraStr = (fringeAdj ? ' +프린지' : '') + (attackDistAdj ? ` +공격${attackDistAdj}` : '');
     document.getElementById('putt-formula-badge').textContent = `${dist.toFixed(1)}m (${signElev}m, ×${mult})${extraStr}`;
 
@@ -338,6 +338,10 @@
     const elevSlider = document.getElementById('putt-elev-slider');
     elevSlider.value = elev;
     updateSliderFill(elevSlider);
+    const elevInput = document.getElementById('putt-elev-input');
+    if (elevInput && document.activeElement !== elevInput) {
+      elevInput.value = elev.toFixed(2);
+    }
 
     const dirLabel = state.cupDir === 'L' ? '좌' : (state.cupDir === 'R' ? '우' : '직진');
     document.getElementById('putt-cup-val').textContent = state.cupDir === 'C' || state.cupCount === 0
@@ -885,9 +889,17 @@
   });
 
   document.getElementById('putt-elev-slider').addEventListener('input', e => {
-    state.puttElev = Number(e.target.value);
+    state.puttElev = Math.round(Number(e.target.value) * 100) / 100;
     saveState();
     renderPutting();
+  });
+  document.getElementById('putt-elev-input').addEventListener('change', e => {
+    const parsed = parseFloat(e.target.value);
+    if (!Number.isNaN(parsed)) {
+      state.puttElev = Math.min(1.0, Math.max(-1.0, Math.round(parsed * 100) / 100));
+      saveState();
+      renderPutting();
+    }
   });
   document.querySelectorAll('.putt-elev-btn').forEach(btn => {
     btn.addEventListener('click', () => {
@@ -895,7 +907,7 @@
         state.puttElev = 0;
       } else {
         const delta = Number(btn.dataset.puttElev);
-        state.puttElev = Math.min(1.0, Math.max(-1.0, Math.round((state.puttElev + delta) * 20) / 20));
+        state.puttElev = Math.min(1.0, Math.max(-1.0, Math.round((state.puttElev + delta) * 100) / 100));
       }
       saveState();
       renderPutting();
