@@ -1159,11 +1159,31 @@
     showToast('앱 전체 설정을 초기화했습니다');
   });
 
+  document.getElementById('quick-reset-btn').addEventListener('click', () => {
+    if (state.activeTab === 'putting') {
+      document.getElementById('reset-putt-shot').click();
+    } else if (state.activeTab === 'approach') {
+      document.getElementById('reset-app-shot').click();
+    } else if (state.activeTab === 'fairway') {
+      document.getElementById('reset-fw-shot').click();
+    } else {
+      document.getElementById('reset-all-btn').click();
+    }
+  });
+
   renderAll();
 
   if ('serviceWorker' in navigator) {
+    let refreshing = false;
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      if (refreshing) return;
+      refreshing = true;
+      window.location.reload();
+    });
     window.addEventListener('load', () => {
-      navigator.serviceWorker.register('./sw.js').catch(() => {});
+      navigator.serviceWorker.register('./sw.js').then(reg => {
+        if (reg && reg.update) reg.update();
+      }).catch(() => {});
     });
   }
 })();

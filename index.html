@@ -31,10 +31,16 @@
           </h1>
           <p id="brand-subtitle" class="brand-sub">투비전 NX · 1클럽=6컵 · 빠름↑ ×15</p>
         </div>
-        <div class="mat-ctrl" aria-label="매트 속도 보정">
-          <button id="mat-minus" type="button" title="매트 느림 보정">−</button>
-          <span id="mat-badge">0%</span>
-          <button id="mat-plus" type="button" title="매트 빠름 보정">+</button>
+        <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
+          <div class="mat-ctrl" aria-label="매트 속도 보정">
+            <button id="mat-minus" type="button" title="매트 느림 보정">−</button>
+            <span id="mat-badge">0%</span>
+            <button id="mat-plus" type="button" title="매트 빠름 보정">+</button>
+          </div>
+          <button id="quick-reset-btn" type="button" class="reset-pill" title="현재 탭 입력 초기화">
+            <svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+            <span>초기화</span>
+          </button>
         </div>
       </div>
 
