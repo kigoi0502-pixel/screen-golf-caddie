@@ -92,6 +92,14 @@
         </div>
 
         <div class="panel panel-stack">
+          <div class="ctrl-head">
+            <span class="section-title">퍼팅 조건 입력</span>
+            <button id="reset-putt-shot" type="button" class="reset-pill">
+              <svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+              <span>다음 홀 초기화</span>
+            </button>
+          </div>
+
           <div class="ctrl-group">
             <div class="ctrl-head">
               <span class="ctrl-label">그린 빠르기</span>
@@ -236,6 +244,14 @@
         </div>
 
         <div class="panel panel-stack">
+          <div class="ctrl-head">
+            <span class="section-title">어프로치 조건 입력</span>
+            <button id="reset-app-shot" type="button" class="reset-pill">
+              <svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+              <span>다음 홀 초기화</span>
+            </button>
+          </div>
+
           <div class="ctrl-group">
             <div class="ctrl-head">
               <span class="ctrl-label">핀까지 거리</span>
@@ -336,7 +352,7 @@
         <div class="panel">
           <div class="table-head-row">
             <h2 class="section-title">내 웨지 클락 매트릭스 (캐리 m)</h2>
-            <span class="section-hint">직접 수정 · 자동 저장</span>
+            <button id="reset-wedge-btn" type="button" class="text-action">기본값</button>
           </div>
           <table class="data-table">
             <thead>
@@ -390,6 +406,14 @@
         </div>
 
         <div class="panel panel-stack">
+          <div class="ctrl-head">
+            <span class="section-title">샷 조건 입력</span>
+            <button id="reset-fw-shot" type="button" class="reset-pill">
+              <svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+              <span>다음 홀 초기화</span>
+            </button>
+          </div>
+
           <div class="ctrl-group">
             <div class="ctrl-head">
               <span class="ctrl-label">남은 거리</span>
@@ -512,6 +536,12 @@
           </div>
           <div id="bag-grid" class="grid-3"></div>
         </div>
+
+        <div class="panel panel-stack">
+          <h2 class="section-title">앱 데이터 관리</h2>
+          <p class="tip-note">내 클럽 비거리, 웨지 클락표, 10m 실측 보정값, 라운드 미스 기록을 모두 처음 상태로 되돌립니다.</p>
+          <button id="reset-all-btn" type="button" class="danger-btn">앱 전체 설정 초기화</button>
+        </div>
       </section>
     </main>
   </div>
@@ -537,6 +567,8 @@
       </button>
     </div>
   </nav>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <script src="./app.js"></script>
 </body>

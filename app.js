@@ -1071,21 +1071,92 @@
     renderPutting();
     renderSettings();
   });
+  let toastTimer = null;
+  function showToast(msg) {
+    const el = document.getElementById('toast');
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove('show'), 1800);
+  }
+
+  document.getElementById('reset-putt-shot').addEventListener('click', () => {
+    state.puttDist = 5.0;
+    state.puttElev = 0.0;
+    state.cupDir = 'C';
+    state.cupCount = 0;
+    state.attackMode = 'std';
+    state.fringe = false;
+    saveState();
+    renderPutting();
+    showToast('퍼팅 입력값을 초기화했습니다');
+  });
+
+  document.getElementById('reset-app-shot').addEventListener('click', () => {
+    state.appDist = 30;
+    state.appElev = 0;
+    state.appLie = 'fairway';
+    state.appTraj = 'pitch';
+    state.appGreenSlope = 'flat';
+    state.appSideFlow = 'C';
+    state.appSideLevel = 2;
+    state.appToe = 'flat';
+    state.appWindDir = 'NONE';
+    state.appWindSpeed = 0;
+    saveState();
+    renderApproach();
+    showToast('어프로치 입력값을 초기화했습니다');
+  });
+
+  document.getElementById('reset-wedge-btn').addEventListener('click', () => {
+    state.wedges = JSON.parse(JSON.stringify(DEFAULT_WEDGES));
+    saveState();
+    renderApproach();
+    showToast('웨지 클락표를 기본값으로 복원했습니다');
+  });
+
+  document.getElementById('reset-fw-shot').addEventListener('click', () => {
+    state.fwDist = 145;
+    state.fwElev = 0;
+    state.fwWindDir = 'NONE';
+    state.fwWindSpeed = 0;
+    state.fwLie = 'fairway';
+    state.fwToe = 'flat';
+    saveState();
+    renderFairway();
+    showToast('페어웨이 입력값을 초기화했습니다');
+  });
+
   document.getElementById('reset-cal-btn').addEventListener('click', () => {
     state.calSpeed10m = 4.6;
     state.matAdjust = 0;
     saveState();
     renderAll();
+    showToast('퍼팅 캘리브레이션을 표준으로 복원했습니다');
   });
   document.getElementById('reset-miss-btn').addEventListener('click', () => {
     state.misses = {};
     saveState();
     renderSettings();
+    showToast('미스 트래커 기록을 초기화했습니다');
   });
   document.getElementById('reset-bag-btn').addEventListener('click', () => {
     state.bag = JSON.parse(JSON.stringify(DEFAULT_BAG));
     saveState();
     renderAll();
+    showToast('내 클럽 비거리를 기본값으로 복원했습니다');
+  });
+
+  document.getElementById('reset-all-btn').addEventListener('click', () => {
+    if (!window.confirm('내 클럽 비거리, 웨지표, 퍼팅 보정값 등 모든 설정을 처음 상태로 초기화할까요?')) {
+      return;
+    }
+    try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+    state = JSON.parse(JSON.stringify(defaultState));
+    saveState();
+    renderAll();
+    showToast('앱 전체 설정을 초기화했습니다');
   });
 
   renderAll();
