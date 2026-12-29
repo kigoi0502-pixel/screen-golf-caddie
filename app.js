@@ -1,0 +1,916 @@
+(function () {
+  const STORAGE_KEY = 'screen_golf_caddie_pwa_v1';
+
+  const BRANDS = {
+    golfzon_nx: {
+      badge: 'NX',
+      name: '골프존 투비전 NX',
+      subtitle: '투비전 NX · 1클럽=6컵 · 빠름↑ ×15 / 내리막10m↓ ×10',
+      cupsPerClub: 6,
+      cupWidthFactor: 1.0,
+      roughLoss: 0.12,
+      deepRoughLoss: 0.22,
+      bunkerLoss: 0.40,
+      fwBunkerLoss: 0.15,
+      spinRollFactor: 1.0,
+      roughExtraRoll: 4.0,
+      deepRoughExtraRoll: 6.0,
+      greens: [
+        { id: 'slow', label: '느림', stimp: 2.1 },
+        { id: 'normal', label: '보통', stimp: 2.3 },
+        { id: 'sfast', label: '약빠', stimp: 2.6 },
+        { id: 'fast', label: '빠름', stimp: 2.8 },
+        { id: 'vfast', label: '매빠', stimp: 3.1 }
+      ],
+      getHeightMult(stimp, elev, dist) {
+        if (stimp >= 2.8) {
+          if (elev >= 0) return 15;
+          return dist >= 10 ? 15 : 10;
+        }
+        return 10;
+      },
+      puttingTip: 'NX 공식: 빠름(2.8)·매빠(3.1)는 오르막 ×15, 내리막 10m↑ ×15 / 10m↓ ×10 적용. 보통·약빠는 ×10 기준, 1칸 격자 = 1클럽 = 6컵.',
+      approachTip: '투비전 NX 러프는 백스핀 감소로 낙하 후 3~5m 더 구릅니다. 벙커는 탄도 확보를 위해 스윙 감각을 1.6배 강하게 가져가세요.',
+      fairwayTip: 'NX 5분할 모션플레이트 반영: 내리막은 고저차의 약 70%만 빼고, 러프에서는 사이드스핀이 줄어 직진성이 강해집니다.'
+    },
+    golfzon_plus: {
+      badge: 'NX+',
+      name: '골프존 투비전 NX 플러스',
+      subtitle: '투비전 NX+ · AI 스핀센서 · 4m↓ 바닥홀컵 · 빠름↑ ×15',
+      cupsPerClub: 6,
+      cupWidthFactor: 1.0,
+      roughLoss: 0.13,
+      deepRoughLoss: 0.23,
+      bunkerLoss: 0.38,
+      fwBunkerLoss: 0.15,
+      spinRollFactor: 0.72,
+      roughExtraRoll: 2.0,
+      deepRoughExtraRoll: 3.5,
+      greens: [
+        { id: 'slow', label: '느림', stimp: 2.1 },
+        { id: 'normal', label: '보통', stimp: 2.3 },
+        { id: 'sfast', label: '약빠', stimp: 2.6 },
+        { id: 'fast', label: '빠름', stimp: 2.8 },
+        { id: 'vfast', label: '매빠', stimp: 3.1 }
+      ],
+      getHeightMult(stimp, elev, dist) {
+        if (stimp >= 2.8) {
+          if (elev >= 0) return 15;
+          return dist >= 10 ? 15 : 10;
+        }
+        return 10;
+      },
+      puttingTip: '투비전 NX+(최신 NX): 고저차 공식은 NX와 동일(빠름↑ ×15 / 내리막 10m↓ ×10). 4m 이하 바닥 스크린 홀컵과 3종 매트 정밀 센싱을 활용하세요.',
+      approachTip: 'NX+ AI 스핀센서는 피치·로브·러닝어프로치의 실제 백스핀을 정밀 측정합니다. 기존 NX보다 그린에서 더 잘 서므로(런 약 25~30% 감소) 핀 가까이 캐리로 공략해도 좋습니다.',
+      fairwayTip: 'NX+ AI 스핀센서 + 리얼리티 CC: 페이드·드로우 실측 스핀과 러프 구질이 필드에 가깝게 구현됩니다. 러프에서도 사이드스핀이 살아있으니 에이밍을 정교하게 잡으세요.'
+    },
+    kakao_quantum: {
+      badge: 'QUANTUM',
+      name: '카카오 프렌즈 스크린 퀀텀',
+      subtitle: '카카오 퀀텀 · 9분할 플레이트 · 컵 폭 좁음(과조준 주의)',
+      cupsPerClub: 6,
+      cupWidthFactor: 0.68,
+      roughLoss: 0.15,
+      deepRoughLoss: 0.24,
+      bunkerLoss: 0.35,
+      fwBunkerLoss: 0.16,
+      spinRollFactor: 0.85,
+      roughExtraRoll: 3.0,
+      deepRoughExtraRoll: 5.0,
+      greens: [
+        { id: 'normal', label: '보통', stimp: 2.4 },
+        { id: 'sfast', label: '약빠', stimp: 2.7 },
+        { id: 'fast', label: '빠름', stimp: 2.9 },
+        { id: 'vfast', label: '매빠', stimp: 3.2 }
+      ],
+      getHeightMult(stimp, elev, dist) {
+        if (stimp >= 2.9) {
+          if (elev >= 0) return 15;
+          return dist >= 10 ? 14 : 10;
+        }
+        return elev >= 0 ? 12 : 10;
+      },
+      puttingTip: '카카오 퀀텀은 동일 등급 대비 체감 그린이 약간 빠르고 1컵 폭이 골프존의 약 2/3 느낌입니다. 골프존 감각보다 약 25~30% 덜 보거나 확실히 지나가게 치세요.',
+      approachTip: '퀀텀은 실제 잔디와 유사하게 러프 페널티(-15%)와 스핀 감소를 반영합니다. 그린 주변 9플레이트 경사 발디딤을 꼭 확인하세요.',
+      fairwayTip: '카카오 퀀텀은 9개 가변 스윙플레이트로 발끝 오르막/내리막 구질 변화가 뚜렷합니다. 경사지에서는 반 클럽 여유 있게 잡으세요.'
+    }
+  };
+
+  const DEFAULT_BAG = [
+    { club: 'DR', dist: 220 },
+    { club: '3W', dist: 195 },
+    { club: 'U4', dist: 175 },
+    { club: '5I', dist: 165 },
+    { club: '6I', dist: 155 },
+    { club: '7I', dist: 145 },
+    { club: '8I', dist: 135 },
+    { club: '9I', dist: 125 },
+    { club: 'PW', dist: 110 },
+    { club: '50°', dist: 95 },
+    { club: '54°', dist: 80 },
+    { club: '58°', dist: 65 }
+  ];
+
+  const DEFAULT_WEDGES = [
+    { name: 'PW', c7: 35, c8: 60, c9: 85, full: 110 },
+    { name: '50°', c7: 25, c8: 45, c9: 70, full: 95 },
+    { name: '54°', c7: 18, c8: 35, c9: 55, full: 80 },
+    { name: '58°', c7: 12, c8: 25, c9: 42, full: 65 }
+  ];
+
+  const MISS_ITEMS = [
+    { id: 'tee_left', label: '티샷 좌측/훅' },
+    { id: 'tee_right', label: '티샷 우측/슬' },
+    { id: 'tee_ob', label: '티샷 OB/해저드' },
+    { id: 'app_short', label: '어프로치 짧음' },
+    { id: 'app_long', label: '어프로치 김' },
+    { id: 'app_chunk', label: '뒤땅/탑핑' },
+    { id: 'putt_short', label: '퍼팅 짧음' },
+    { id: 'putt_long', label: '퍼팅 김' },
+    { id: 'putt_line', label: '퍼팅 라인미스' }
+  ];
+
+  const WIND_VECTORS = {
+    NONE: { head: 0, cross: 0, label: '무풍' },
+    N: { head: 1, cross: 0, label: '맞바람' },
+    NE: { head: 0.71, cross: 0.71, label: '우측 맞바람' },
+    E: { head: 0, cross: 1, label: '우측 횡풍' },
+    SE: { head: -0.71, cross: 0.71, label: '우측 뒷바람' },
+    S: { head: -1, cross: 0, label: '뒷바람' },
+    SW: { head: -0.71, cross: -0.71, label: '좌측 뒷바람' },
+    W: { head: 0, cross: -1, label: '좌측 횡풍' },
+    NW: { head: 0.71, cross: -0.71, label: '좌측 맞바람' }
+  };
+
+  const defaultState = {
+    brand: 'golfzon_plus',
+    activeTab: 'putting',
+    matAdjust: 0,
+    calSpeed10m: 4.6,
+    greenId: 'sfast',
+    puttDist: 5.0,
+    puttElev: 0.0,
+    cupDir: 'C',
+    cupCount: 0,
+    attackMode: 'std',
+    fringe: false,
+    appDist: 30,
+    appElev: 0,
+    appLie: 'fairway',
+    appTraj: 'pitch',
+    appGreenSlope: 'flat',
+    fwDist: 145,
+    fwElev: 0,
+    fwWindDir: 'NONE',
+    fwWindSpeed: 0,
+    fwLie: 'fairway',
+    fwToe: 'flat',
+    layupTotal: 220,
+    layupLeave: 80,
+    bag: JSON.parse(JSON.stringify(DEFAULT_BAG)),
+    wedges: JSON.parse(JSON.stringify(DEFAULT_WEDGES)),
+    misses: {}
+  };
+
+  let state = loadState();
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return JSON.parse(JSON.stringify(defaultState));
+      const parsed = JSON.parse(raw);
+      return Object.assign(JSON.parse(JSON.stringify(defaultState)), parsed);
+    } catch (e) {
+      return JSON.parse(JSON.stringify(defaultState));
+    }
+  }
+
+  function saveState() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch (e) {}
+  }
+
+  function updateSliderFill(el) {
+    if (!el) return;
+    const min = parseFloat(el.min) || 0;
+    const max = parseFloat(el.max) || 100;
+    const val = parseFloat(el.value) || 0;
+    const pct = ((val - min) / (max - min)) * 100;
+    el.style.setProperty('--pct', `${Math.max(0, Math.min(100, pct))}%`);
+  }
+
+  function getBrand() {
+    return BRANDS[state.brand] || BRANDS.golfzon_plus;
+  }
+
+  function getGreen() {
+    const b = getBrand();
+    let g = b.greens.find(x => x.id === state.greenId);
+    if (!g) {
+      g = b.greens.find(x => x.id === 'sfast') || b.greens[0];
+      state.greenId = g.id;
+    }
+    return g;
+  }
+
+  function calcBallSpeed(effDist, stimp) {
+    const baseCal = Math.sqrt(10 / (0.182 * 2.6));
+    const calRatio = state.calSpeed10m / baseCal;
+    const matFactor = 1 + (state.matAdjust / 100);
+    const safeDist = Math.max(0.3, effDist);
+    return Math.sqrt(safeDist / (0.182 * stimp)) * calRatio * matFactor;
+  }
+
+  function renderBrandHeader() {
+    const b = getBrand();
+    document.getElementById('brand-badge').textContent = b.badge;
+    document.getElementById('brand-subtitle').textContent = b.subtitle;
+    document.getElementById('mat-badge').textContent = (state.matAdjust > 0 ? '+' : '') + state.matAdjust + '%';
+    document.querySelectorAll('.brand-btn').forEach(btn => {
+      btn.dataset.active = String(btn.dataset.brand === state.brand);
+    });
+  }
+
+  function renderTabs() {
+    document.querySelectorAll('.nav-btn').forEach(btn => {
+      btn.dataset.active = String(btn.dataset.tab === state.activeTab);
+    });
+    document.querySelectorAll('.tab-panel').forEach(sec => {
+      sec.hidden = sec.id !== 'tab-' + state.activeTab;
+    });
+  }
+
+  function renderGreenChips() {
+    const b = getBrand();
+    const current = getGreen();
+    const container = document.getElementById('green-speed-chips');
+    container.innerHTML = '';
+    b.greens.forEach(g => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'chip';
+      btn.style.flex = '1 0 auto';
+      btn.dataset.active = String(g.id === current.id);
+      btn.textContent = `${g.label} ${g.stimp.toFixed(1)}`;
+      btn.addEventListener('click', () => {
+        state.greenId = g.id;
+        saveState();
+        renderPutting();
+      });
+      container.appendChild(btn);
+    });
+    document.getElementById('green-stimp-label').textContent = `${current.label} (${current.stimp.toFixed(1)}m)`;
+  }
+
+  function renderMatSvg(aimCups, dir, grid10) {
+    const svg = document.getElementById('putt-mat-svg');
+    const cx = 170;
+    const ballY = 70;
+    const targetY = 18;
+    const maxPx = 115;
+    const sign = dir === 'L' ? -1 : (dir === 'R' ? 1 : 0);
+    const clampedGrid = Math.min(2.2, grid10);
+    const targetX = cx + sign * (clampedGrid / 2.2) * maxPx;
+    const dirLabel = sign === 0 ? '직진' : (sign < 0 ? `좌 ${aimCups.toFixed(1)}컵` : `우 ${aimCups.toFixed(1)}컵`);
+
+    svg.innerHTML = `
+      <rect x="8" y="8" width="324" height="72" rx="12" fill="#0d1110" stroke="rgba(255,255,255,0.09)" stroke-width="1"/>
+      <line x1="8" y1="18" x2="332" y2="18" stroke="rgba(255,255,255,0.12)" stroke-dasharray="4 4" stroke-width="1"/>
+      <line x1="${cx}" y1="8" x2="${cx}" y2="80" stroke="rgba(255,255,255,0.18)" stroke-dasharray="3 3" stroke-width="1"/>
+      <line x1="${cx - 52}" y1="8" x2="${cx - 52}" y2="80" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+      <line x1="${cx + 52}" y1="8" x2="${cx + 52}" y2="80" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+      <line x1="${cx}" y1="${ballY}" x2="${targetX}" y2="${targetY}" stroke="#2bd576" stroke-width="2.4" stroke-linecap="round"/>
+      <circle cx="${targetX}" cy="${targetY}" r="5" fill="#d8b77a"/>
+      <circle cx="${cx}" cy="${ballY}" r="5" fill="#f3f6f4" stroke="#2bd576" stroke-width="2"/>
+      <text x="18" y="32" fill="#5f6d65" font-size="11" font-family="sans-serif">매트 끝선</text>
+      <text x="18" y="72" fill="#5f6d65" font-size="11" font-family="sans-serif">공 위치</text>
+      <text x="${Math.min(266, Math.max(76, targetX))}" y="47" text-anchor="middle" fill="#f3f6f4" font-size="12" font-weight="700" font-family="monospace">${dirLabel}</text>
+    `;
+  }
+
+  function renderPutting() {
+    renderGreenChips();
+    const b = getBrand();
+    const g = getGreen();
+    const dist = state.puttDist;
+    const elev = state.puttElev;
+    const mult = b.getHeightMult(g.stimp, elev, dist);
+    const elevAdj = elev * mult;
+    const fringeAdj = state.fringe ? 1.2 : 0;
+
+    let attackDistAdj = 0;
+    let aimCups = state.cupDir === 'C' ? 0 : state.cupCount;
+    if (state.attackMode === 'one_one') {
+      attackDistAdj = 1.0;
+      aimCups = Math.max(0, aimCups - 1.0);
+    } else if (state.attackMode === 'half') {
+      attackDistAdj = 0.8;
+      aimCups = aimCups * 0.5;
+    }
+
+    const effDist = Math.max(0.5, dist + elevAdj + fringeAdj + attackDistAdj);
+    const ballSpeed = calcBallSpeed(effDist, g.stimp);
+    const heads = Math.max(0.5, ballSpeed / 1.45);
+
+    document.getElementById('putt-ballspeed').textContent = ballSpeed.toFixed(2);
+    document.getElementById('putt-eff-dist').textContent = effDist.toFixed(1);
+    document.getElementById('putt-head-est').textContent = `백스트로크 ≈ ${heads.toFixed(1)} 헤드`;
+
+    const signElev = elev >= 0 ? `+${elevAdj.toFixed(1)}` : `${elevAdj.toFixed(1)}`;
+    const extraStr = (fringeAdj ? ' +프린지' : '') + (attackDistAdj ? ` +공격${attackDistAdj}` : '');
+    document.getElementById('putt-formula-badge').textContent = `${dist.toFixed(1)}m (${signElev}m, ×${mult})${extraStr}`;
+
+    document.getElementById('putt-dist-val').textContent = `${dist.toFixed(1)} m`;
+    const distSlider = document.getElementById('putt-dist-slider');
+    distSlider.value = dist;
+    updateSliderFill(distSlider);
+
+    const elevEl = document.getElementById('putt-elev-val');
+    elevEl.textContent = elev === 0 ? '0.00 m (평지)' : (elev > 0 ? `+${elev.toFixed(2)} m (오르막)` : `${elev.toFixed(2)} m (내리막)`);
+    elevEl.classList.toggle('is-up', elev > 0);
+    elevEl.classList.toggle('is-down', elev < 0);
+    const elevSlider = document.getElementById('putt-elev-slider');
+    elevSlider.value = elev;
+    updateSliderFill(elevSlider);
+
+    const dirLabel = state.cupDir === 'L' ? '좌' : (state.cupDir === 'R' ? '우' : '직진');
+    document.getElementById('putt-cup-val').textContent = state.cupDir === 'C' || state.cupCount === 0
+      ? '직진 (0컵)'
+      : `${dirLabel} ${state.cupCount.toFixed(1)}컵`;
+    const cupSlider = document.getElementById('putt-cup-slider');
+    cupSlider.value = state.cupCount;
+    updateSliderFill(cupSlider);
+
+    document.getElementById('putt-club-equiv').textContent = `${(state.cupCount / b.cupsPerClub).toFixed(2)} 클럽`;
+    document.getElementById('putt-fringe').checked = state.fringe;
+
+    document.querySelectorAll('.cup-dir-btn').forEach(btn => {
+      btn.dataset.active = String(btn.dataset.cupDir === state.cupDir);
+    });
+    document.querySelectorAll('.attack-btn').forEach(btn => {
+      btn.dataset.active = String(btn.dataset.attack === state.attackMode);
+    });
+
+    const adjustedCups = aimCups * b.cupWidthFactor;
+    const grid10 = state.cupDir === 'C' ? 0 : adjustedCups / Math.max(1, dist);
+    const grid5 = grid10 * 2;
+    const cm10 = grid10 * 5.0;
+    const cm5 = grid5 * 5.0;
+
+    const aimSum = document.getElementById('putt-aim-summary');
+    if (state.cupDir === 'C' || aimCups <= 0) {
+      aimSum.textContent = '정면 직진';
+    } else {
+      const kakaoNote = state.brand === 'kakao_quantum' ? ` (체감 ${adjustedCups.toFixed(1)}컵)` : '';
+      aimSum.textContent = `${dirLabel} ${aimCups.toFixed(1)}컵${kakaoNote}`;
+    }
+    document.getElementById('putt-line-10').textContent = `${grid10.toFixed(2)} 칸 (${cm10.toFixed(1)} cm)`;
+    document.getElementById('putt-line-5').textContent = `${grid5.toFixed(2)} 칸 (${cm5.toFixed(1)} cm)`;
+    document.getElementById('putt-brand-tip').textContent = b.puttingTip;
+
+    renderMatSvg(aimCups, state.cupDir, grid10);
+
+    const distances = [1, 2, 3, 5, 7, 10, 12, 15, 20];
+    const tbody = document.getElementById('putt-cheatsheet-body');
+    tbody.innerHTML = '';
+    distances.forEach(d => {
+      const v = calcBallSpeed(d, g.stimp);
+      const hd = Math.max(0.5, v / 1.45);
+      const upMult = b.getHeightMult(g.stimp, 0.1, d);
+      const vUp = calcBallSpeed(d + 0.1 * upMult, g.stimp);
+      const tr = document.createElement('tr');
+      const isCurrent = Math.abs(d - dist) < 0.26;
+      tr.className = 'clickable' + (isCurrent ? ' is-current' : '');
+      tr.innerHTML = `
+        <td>${d}m</td>
+        <td class="r" style="color:var(--emerald);font-weight:700;">${v.toFixed(2)} m/s</td>
+        <td class="r">${hd.toFixed(1)}</td>
+        <td class="r" style="color:var(--text-2);">${vUp.toFixed(2)} m/s</td>
+      `;
+      tr.addEventListener('click', () => {
+        state.puttDist = d;
+        saveState();
+        renderPutting();
+      });
+      tbody.appendChild(tr);
+    });
+  }
+
+  function renderApproach() {
+    const b = getBrand();
+    const dist = state.appDist;
+    const elev = state.appElev;
+    const effTotal = Math.max(3, dist + elev * (elev >= 0 ? 1.0 : 0.7));
+
+    const lieMap = {
+      fairway: { label: '페어웨이', loss: 0, extraRoll: 0 },
+      fringe: { label: '그린 에지', loss: 0, extraRoll: 1.5 },
+      rough: { label: `러프 (-${Math.round(b.roughLoss * 100)}%)`, loss: b.roughLoss, extraRoll: b.roughExtraRoll },
+      deep_rough: { label: `딥러프 (-${Math.round(b.deepRoughLoss * 100)}%)`, loss: b.deepRoughLoss, extraRoll: b.deepRoughExtraRoll },
+      bunker: { label: `그린 벙커 (-${Math.round(b.bunkerLoss * 100)}%)`, loss: b.bunkerLoss, extraRoll: 2.0 * b.spinRollFactor }
+    };
+    const lie = lieMap[state.appLie] || lieMap.fairway;
+
+    const trajRatio = {
+      chip: { carry: 0.58, roll: 0.42 },
+      pitch: { carry: 0.80, roll: 0.20 },
+      lob: { carry: 0.92, roll: 0.08 }
+    }[state.appTraj];
+
+    const slopeMult = { up: 0.65, flat: 1.0, down: 1.45 }[state.appGreenSlope];
+
+    const baseRoll = effTotal * trajRatio.roll * slopeMult * (state.appTraj === 'chip' ? 1.0 : b.spinRollFactor);
+    const estRoll = Math.min(effTotal * 0.65, baseRoll + lie.extraRoll);
+    const landCarry = Math.max(2, effTotal - estRoll);
+    const swingFeelCarry = landCarry / (1 - lie.loss);
+
+    document.getElementById('app-lie-badge').textContent = lie.label;
+    document.getElementById('app-swing-carry').textContent = Math.round(swingFeelCarry);
+    document.getElementById('app-land-carry').textContent = Math.round(landCarry);
+    document.getElementById('app-roll').textContent = Math.round(estRoll);
+    document.getElementById('app-dist-val').textContent = `${dist} m`;
+
+    const appDistSlider = document.getElementById('app-dist-slider');
+    appDistSlider.value = dist;
+    updateSliderFill(appDistSlider);
+
+    const appElevEl = document.getElementById('app-elev-val');
+    appElevEl.textContent = elev === 0 ? '0 m' : (elev > 0 ? `+${elev} m` : `${elev} m`);
+    appElevEl.classList.toggle('is-up', elev > 0);
+    appElevEl.classList.toggle('is-down', elev < 0);
+    const appElevSlider = document.getElementById('app-elev-slider');
+    appElevSlider.value = elev;
+    updateSliderFill(appElevSlider);
+
+    document.querySelectorAll('.app-lie-btn').forEach(btn => {
+      btn.dataset.active = String(btn.dataset.appLie === state.appLie);
+    });
+    document.querySelectorAll('.traj-btn').forEach(btn => {
+      btn.dataset.active = String(btn.dataset.traj === state.appTraj);
+    });
+    document.querySelectorAll('.gslope-btn').forEach(btn => {
+      btn.dataset.active = String(btn.dataset.gslope === state.appGreenSlope);
+    });
+
+    const candidates = [];
+    const clockNames = [
+      { key: 'c7', label: '7시 스윙' },
+      { key: 'c8', label: '8시 스윙' },
+      { key: 'c9', label: '9시 스윙' },
+      { key: 'full', label: '풀스윙' }
+    ];
+    state.wedges.forEach(w => {
+      clockNames.forEach(c => {
+        const val = Number(w[c.key]) || 0;
+        candidates.push({
+          wedge: w.name,
+          clock: c.label,
+          carry: val,
+          diff: Math.abs(val - swingFeelCarry)
+        });
+      });
+    });
+    candidates.sort((a, b) => a.diff - b.diff);
+    const top2 = candidates.slice(0, 2);
+
+    document.getElementById('app-wedge-recs').innerHTML = top2.map((r, idx) => {
+      const delta = Math.round(swingFeelCarry - r.carry);
+      const deltaStr = delta === 0 ? '딱 맞음' : (delta > 0 ? `+${delta}m 더` : `${delta}m 덜`);
+      return `
+        <div class="rec-row ${idx === 0 ? 'primary' : ''}">
+          <span class="rec-main">${idx === 0 ? '추천 1' : '대안'} · ${r.wedge} ${r.clock}</span>
+          <span class="rec-sub">기준 ${r.carry}m (${deltaStr})</span>
+        </div>
+      `;
+    }).join('');
+
+    document.getElementById('app-tip').textContent = b.approachTip;
+    renderWedgeMatrix();
+  }
+
+  function renderWedgeMatrix() {
+    const tbody = document.getElementById('wedge-matrix-body');
+    tbody.innerHTML = '';
+    state.wedges.forEach((w, idx) => {
+      const tr = document.createElement('tr');
+      tr.innerHTML = `<td style="font-weight:700;color:var(--sand);">${w.name}</td>`;
+      ['c7', 'c8', 'c9', 'full'].forEach(key => {
+        const td = document.createElement('td');
+        td.className = 'c';
+        const input = document.createElement('input');
+        input.type = 'number';
+        input.min = '5';
+        input.max = '140';
+        input.value = w[key];
+        input.className = 'matrix-input';
+        input.addEventListener('change', () => {
+          state.wedges[idx][key] = Math.max(5, Number(input.value) || 0);
+          saveState();
+          renderApproach();
+        });
+        td.appendChild(input);
+        tr.appendChild(td);
+      });
+      tbody.appendChild(tr);
+    });
+  }
+
+  function findClubForDist(targetDist) {
+    let best = state.bag[0];
+    let minDiff = Infinity;
+    state.bag.forEach(item => {
+      const d = Math.abs(item.dist - targetDist);
+      if (d < minDiff) {
+        minDiff = d;
+        best = item;
+      }
+    });
+    return best;
+  }
+
+  function renderFairway() {
+    const b = getBrand();
+    const dist = state.fwDist;
+    const elev = state.fwElev;
+    const wDir = WIND_VECTORS[state.fwWindDir] || WIND_VECTORS.NONE;
+    const wSpd = state.fwWindDir === 'NONE' ? 0 : state.fwWindSpeed;
+
+    const elevAdj = elev >= 0 ? elev * 1.0 : elev * 0.7;
+    const windDistAdj = wDir.head >= 0
+      ? dist * 0.013 * wDir.head * wSpd
+      : dist * 0.009 * wDir.head * wSpd;
+
+    const lieLossMap = {
+      fairway: 0,
+      semi: 0.05,
+      rough: b.roughLoss,
+      deep_rough: b.deepRoughLoss,
+      fw_bunker: b.fwBunkerLoss
+    };
+    const loss = lieLossMap[state.fwLie] || 0;
+    const beforeLie = Math.max(20, dist + elevAdj + windDistAdj);
+    const effDist = beforeLie / (1 - loss);
+    const lieAdd = effDist - beforeLie;
+
+    const windAimRight = dist * 0.012 * wDir.cross * wSpd;
+    const toeAimRight = state.fwToe === 'up' ? (dist * 0.035) : (state.fwToe === 'down' ? -(dist * 0.035) : 0);
+    const totalAimRight = windAimRight + toeAimRight;
+
+    const recClub = findClubForDist(effDist);
+
+    document.getElementById('fw-eff-dist').textContent = Math.round(effDist);
+    document.getElementById('fw-rec-club').textContent = recClub.club;
+    document.getElementById('fw-rec-sub').textContent = `내 기준 ${recClub.dist}m`;
+    document.getElementById('fw-breakdown').textContent =
+      `고저 ${elevAdj >= 0 ? '+' : ''}${Math.round(elevAdj)} · 바람 ${windDistAdj >= 0 ? '+' : ''}${Math.round(windDistAdj)} · 라이 +${Math.round(lieAdd)}`;
+
+    const aimText = document.getElementById('fw-aim-text');
+    const aimBadge = document.getElementById('fw-aim-badge');
+    if (Math.abs(totalAimRight) < 0.8) {
+      aimText.textContent = '핀 정면 공략';
+      aimBadge.textContent = '0m';
+    } else if (totalAimRight > 0) {
+      aimText.textContent = `우측으로 ${totalAimRight.toFixed(1)}m 에이밍`;
+      aimBadge.textContent = `우 +${Math.round(totalAimRight)}m`;
+    } else {
+      aimText.textContent = `좌측으로 ${Math.abs(totalAimRight).toFixed(1)}m 에이밍`;
+      aimBadge.textContent = `좌 ${Math.round(totalAimRight)}m`;
+    }
+
+    document.getElementById('fw-dist-val').textContent = `${dist} m`;
+    const fwDistSlider = document.getElementById('fw-dist-slider');
+    fwDistSlider.value = dist;
+    updateSliderFill(fwDistSlider);
+
+    const fwElevEl = document.getElementById('fw-elev-val');
+    fwElevEl.textContent = elev === 0 ? '0 m (평지)' : (elev > 0 ? `+${elev} m (오르막)` : `${elev} m (내리막)`);
+    fwElevEl.classList.toggle('is-up', elev > 0);
+    fwElevEl.classList.toggle('is-down', elev < 0);
+    const fwElevSlider = document.getElementById('fw-elev-slider');
+    fwElevSlider.value = elev;
+    updateSliderFill(fwElevSlider);
+
+    document.getElementById('fw-wind-val').textContent = `${wDir.label} ${wSpd.toFixed(1)} m/s`;
+    const fwWindSlider = document.getElementById('fw-wind-slider');
+    fwWindSlider.value = state.fwWindSpeed;
+    updateSliderFill(fwWindSlider);
+
+    document.querySelectorAll('.wind-btn').forEach(btn => {
+      btn.dataset.active = String(btn.dataset.wind === state.fwWindDir);
+    });
+    document.querySelectorAll('.fw-lie-btn').forEach(btn => {
+      btn.dataset.active = String(btn.dataset.fwLie === state.fwLie);
+    });
+    document.querySelectorAll('.toe-btn').forEach(btn => {
+      btn.dataset.active = String(btn.dataset.toe === state.fwToe);
+    });
+
+    let extraTip = b.fairwayTip;
+    if (state.fwToe === 'up') extraTip = '발끝 오르막: 공이 왼쪽(훅)으로 감기므로 그립을 살짝 짧게 잡고 우측을 겨냥하세요.';
+    if (state.fwToe === 'down') extraTip = '발끝 내리막: 공이 오른쪽(슬라이스)으로 밀리므로 하체를 고정하고 좌측을 겨냥하세요.';
+    document.getElementById('fw-tip').textContent = extraTip;
+
+    const layupHit = Math.max(20, state.layupTotal - state.layupLeave);
+    const layupClub = findClubForDist(layupHit);
+    document.getElementById('layup-total').value = state.layupTotal;
+    document.getElementById('layup-leave').value = state.layupLeave;
+    document.getElementById('layup-result').textContent = `${layupHit}m 보내기 (${layupClub.club})`;
+  }
+
+  function renderSettings() {
+    const diffPct = Math.round(((state.calSpeed10m - 4.6) / 4.6) * 100);
+    const diffLabel = diffPct === 0 ? '표준' : (diffPct > 0 ? `+${diffPct}% 강함` : `${diffPct}% 약함`);
+    document.getElementById('cal-speed-val').textContent = `${state.calSpeed10m.toFixed(2)} m/s (${diffLabel})`;
+    const calSlider = document.getElementById('cal-speed-slider');
+    calSlider.value = state.calSpeed10m;
+    updateSliderFill(calSlider);
+
+    const missBox = document.getElementById('miss-buttons');
+    missBox.innerHTML = '';
+    let totalMiss = 0;
+    let topItem = null;
+    let topCount = 0;
+
+    MISS_ITEMS.forEach(item => {
+      const count = state.misses[item.id] || 0;
+      totalMiss += count;
+      if (count > topCount) {
+        topCount = count;
+        topItem = item;
+      }
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'miss-btn';
+      btn.innerHTML = `
+        <span>${item.label}</span>
+        <span class="miss-count ${count > 0 ? 'has-val' : ''}">${count}</span>
+      `;
+      btn.addEventListener('click', () => {
+        state.misses[item.id] = (state.misses[item.id] || 0) + 1;
+        saveState();
+        renderSettings();
+      });
+      missBox.appendChild(btn);
+    });
+
+    const summaryEl = document.getElementById('miss-summary');
+    if (totalMiss === 0) {
+      summaryEl.textContent = '샷 미스를 탭해 기록하면 오늘 타수를 가장 많이 잃은 구간을 요약해 드립니다.';
+    } else {
+      const pct = Math.round((topCount / totalMiss) * 100);
+      summaryEl.innerHTML = `총 미스 <strong style="color:var(--text);">${totalMiss}회</strong> 중 1위는 <strong style="color:var(--up);">${topItem.label} (${topCount}회 · ${pct}%)</strong>입니다.`;
+    }
+
+    const bagGrid = document.getElementById('bag-grid');
+    bagGrid.innerHTML = '';
+    state.bag.forEach((item, idx) => {
+      const wrap = document.createElement('div');
+      wrap.className = 'bag-item';
+      wrap.innerHTML = `<span class="bag-club">${item.club}</span>`;
+      const inp = document.createElement('input');
+      inp.type = 'number';
+      inp.min = '30';
+      inp.max = '300';
+      inp.value = item.dist;
+      inp.className = 'bag-input';
+      inp.addEventListener('change', () => {
+        state.bag[idx].dist = Math.max(30, Number(inp.value) || item.dist);
+        saveState();
+        renderFairway();
+      });
+      wrap.appendChild(inp);
+      bagGrid.appendChild(wrap);
+    });
+  }
+
+  function renderAll() {
+    renderBrandHeader();
+    renderTabs();
+    renderPutting();
+    renderApproach();
+    renderFairway();
+    renderSettings();
+  }
+
+  // Bindings
+  document.querySelectorAll('.brand-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.brand = btn.dataset.brand;
+      saveState();
+      renderAll();
+    });
+  });
+
+  document.getElementById('mat-minus').addEventListener('click', () => {
+    state.matAdjust = Math.max(-10, state.matAdjust - 2);
+    saveState();
+    renderBrandHeader();
+    renderPutting();
+  });
+
+  document.getElementById('mat-plus').addEventListener('click', () => {
+    state.matAdjust = Math.min(10, state.matAdjust + 2);
+    saveState();
+    renderBrandHeader();
+    renderPutting();
+  });
+
+  document.querySelectorAll('.nav-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.activeTab = btn.dataset.tab;
+      saveState();
+      renderTabs();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  });
+
+  document.getElementById('putt-dist-slider').addEventListener('input', e => {
+    state.puttDist = Number(e.target.value);
+    saveState();
+    renderPutting();
+  });
+  document.querySelectorAll('.putt-step-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const delta = Number(btn.dataset.puttDist);
+      state.puttDist = Math.min(25, Math.max(1, Math.round((state.puttDist + delta) * 2) / 2));
+      saveState();
+      renderPutting();
+    });
+  });
+
+  document.getElementById('putt-elev-slider').addEventListener('input', e => {
+    state.puttElev = Number(e.target.value);
+    saveState();
+    renderPutting();
+  });
+  document.querySelectorAll('.putt-elev-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      if (btn.dataset.puttElev === 'reset') {
+        state.puttElev = 0;
+      } else {
+        const delta = Number(btn.dataset.puttElev);
+        state.puttElev = Math.min(1.0, Math.max(-1.0, Math.round((state.puttElev + delta) * 20) / 20));
+      }
+      saveState();
+      renderPutting();
+    });
+  });
+
+  document.querySelectorAll('.cup-dir-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.cupDir = btn.dataset.cupDir;
+      if (state.cupDir === 'C') state.cupCount = 0;
+      else if (state.cupCount === 0) state.cupCount = 2;
+      saveState();
+      renderPutting();
+    });
+  });
+  document.getElementById('putt-cup-slider').addEventListener('input', e => {
+    state.cupCount = Number(e.target.value);
+    if (state.cupCount === 0) state.cupDir = 'C';
+    else if (state.cupDir === 'C') state.cupDir = 'L';
+    saveState();
+    renderPutting();
+  });
+  document.querySelectorAll('.attack-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.attackMode = btn.dataset.attack;
+      saveState();
+      renderPutting();
+    });
+  });
+  document.getElementById('putt-fringe').addEventListener('change', e => {
+    state.fringe = e.target.checked;
+    saveState();
+    renderPutting();
+  });
+
+  document.getElementById('app-dist-slider').addEventListener('input', e => {
+    state.appDist = Number(e.target.value);
+    saveState();
+    renderApproach();
+  });
+  document.querySelectorAll('.app-preset-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.appDist = Number(btn.dataset.appSet);
+      saveState();
+      renderApproach();
+    });
+  });
+  document.getElementById('app-elev-slider').addEventListener('input', e => {
+    state.appElev = Number(e.target.value);
+    saveState();
+    renderApproach();
+  });
+  document.querySelectorAll('.app-lie-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.appLie = btn.dataset.appLie;
+      saveState();
+      renderApproach();
+    });
+  });
+  document.querySelectorAll('.traj-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.appTraj = btn.dataset.traj;
+      saveState();
+      renderApproach();
+    });
+  });
+  document.querySelectorAll('.gslope-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.appGreenSlope = btn.dataset.gslope;
+      saveState();
+      renderApproach();
+    });
+  });
+
+  document.getElementById('fw-dist-slider').addEventListener('input', e => {
+    state.fwDist = Number(e.target.value);
+    saveState();
+    renderFairway();
+  });
+  document.querySelectorAll('.fw-delta-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.fwDist = Math.min(270, Math.max(60, state.fwDist + Number(btn.dataset.fwDelta)));
+      saveState();
+      renderFairway();
+    });
+  });
+  document.getElementById('fw-elev-slider').addEventListener('input', e => {
+    state.fwElev = Number(e.target.value);
+    saveState();
+    renderFairway();
+  });
+  document.querySelectorAll('.wind-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.fwWindDir = btn.dataset.wind;
+      if (state.fwWindDir === 'NONE') state.fwWindSpeed = 0;
+      else if (state.fwWindSpeed === 0) state.fwWindSpeed = 3;
+      saveState();
+      renderFairway();
+    });
+  });
+  document.getElementById('fw-wind-slider').addEventListener('input', e => {
+    state.fwWindSpeed = Number(e.target.value);
+    if (state.fwWindSpeed === 0) state.fwWindDir = 'NONE';
+    else if (state.fwWindDir === 'NONE') state.fwWindDir = 'N';
+    saveState();
+    renderFairway();
+  });
+  document.querySelectorAll('.fw-lie-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.fwLie = btn.dataset.fwLie;
+      saveState();
+      renderFairway();
+    });
+  });
+  document.querySelectorAll('.toe-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.fwToe = btn.dataset.toe;
+      saveState();
+      renderFairway();
+    });
+  });
+  document.getElementById('layup-total').addEventListener('input', e => {
+    state.layupTotal = Number(e.target.value) || 220;
+    saveState();
+    renderFairway();
+  });
+  document.getElementById('layup-leave').addEventListener('input', e => {
+    state.layupLeave = Number(e.target.value) || 80;
+    saveState();
+    renderFairway();
+  });
+
+  document.getElementById('cal-speed-slider').addEventListener('input', e => {
+    state.calSpeed10m = Number(e.target.value);
+    saveState();
+    renderPutting();
+    renderSettings();
+  });
+  document.getElementById('reset-cal-btn').addEventListener('click', () => {
+    state.calSpeed10m = 4.6;
+    state.matAdjust = 0;
+    saveState();
+    renderAll();
+  });
+  document.getElementById('reset-miss-btn').addEventListener('click', () => {
+    state.misses = {};
+    saveState();
+    renderSettings();
+  });
+  document.getElementById('reset-bag-btn').addEventListener('click', () => {
+    state.bag = JSON.parse(JSON.stringify(DEFAULT_BAG));
+    saveState();
+    renderAll();
+  });
+
+  renderAll();
+
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    });
+  }
+})();
