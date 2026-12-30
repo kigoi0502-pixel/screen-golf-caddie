@@ -5,7 +5,6 @@
     golfzon_nx: {
       badge: 'NX',
       name: '골프존 투비전 NX',
-      subtitle: '투비전 NX · 1클럽=6컵 · 빠름↑ ×15 / 내리막10m↓ ×10',
       cupsPerClub: 6,
       cupWidthFactor: 1.0,
       roughLoss: 0.12,
@@ -29,14 +28,13 @@
         }
         return 10;
       },
-      puttingTip: 'NX 공식: 빠름(2.8)·매빠(3.1)는 오르막 ×15, 내리막 10m↑ ×15 / 10m↓ ×10 적용. 보통·약빠는 ×10 기준, 1칸 격자 = 1클럽 = 6컵.',
-      approachTip: '투비전 NX 러프는 백스핀 감소로 낙하 후 3~5m 더 구릅니다. 벙커는 탄도 확보를 위해 스윙 감각을 1.6배 강하게 가져가세요.',
-      fairwayTip: 'NX 5분할 모션플레이트 반영: 내리막은 고저차의 약 70%만 빼고, 러프에서는 사이드스핀이 줄어 직진성이 강해집니다.'
+      puttingTip: 'NX 공식: 빠름(2.8)·매빠(3.1)는 오르막 ×15, 내리막 10m↑ ×15 / 10m↓ ×10. 보통·약빠는 ×10, 격자 1칸 = 1클럽 = 6컵.',
+      approachTip: '투비전 NX 러프는 백스핀 감소로 낙하 후 3~5m 더 구릅니다. 벙커는 스윙 감각을 1.6배 강하게 가져가세요.',
+      fairwayTip: 'NX 5분할 모션플레이트: 내리막은 고저차의 약 70%만 빼고, 러프에서는 사이드스핀이 줄어 직진성이 강해집니다.'
     },
     golfzon_plus: {
       badge: 'NX+',
       name: '골프존 투비전 NX 플러스',
-      subtitle: '투비전 NX+ · AI 스핀센서 · 4m↓ 바닥홀컵 · 빠름↑ ×15',
       cupsPerClub: 6,
       cupWidthFactor: 1.0,
       roughLoss: 0.13,
@@ -61,13 +59,12 @@
         return 10;
       },
       puttingTip: '투비전 NX+(최신 NX): 고저차 공식은 NX와 동일(빠름↑ ×15 / 내리막 10m↓ ×10). 4m 이하 바닥 스크린 홀컵과 3종 매트 정밀 센싱을 활용하세요.',
-      approachTip: 'NX+ AI 스핀센서는 피치·로브·러닝어프로치의 실제 백스핀을 정밀 측정합니다. 기존 NX보다 그린에서 더 잘 서므로(런 약 25~30% 감소) 핀 가까이 캐리로 공략해도 좋습니다.',
-      fairwayTip: 'NX+ AI 스핀센서 + 리얼리티 CC: 페이드·드로우 실측 스핀과 러프 구질이 필드에 가깝게 구현됩니다. 러프에서도 사이드스핀이 살아있으니 에이밍을 정교하게 잡으세요.'
+      approachTip: 'NX+ AI 스핀센서는 피치·로브의 실제 백스핀을 정밀 측정합니다. 기존 NX보다 그린에서 더 잘 서므로(런 약 25~30% 감소) 핀 가까이 캐리로 공략해도 좋습니다.',
+      fairwayTip: 'NX+ AI 스핀센서 + 리얼리티 CC: 페이드·드로우 실측 스핀과 러프 구질이 필드에 가깝게 구현됩니다.'
     },
     kakao_quantum: {
-      badge: 'QUANTUM',
+      badge: '퀀텀',
       name: '카카오 프렌즈 스크린 퀀텀',
-      subtitle: '카카오 퀀텀 · 9분할 플레이트 · 컵 폭 좁음(과조준 주의)',
       cupsPerClub: 6,
       cupWidthFactor: 0.68,
       roughLoss: 0.15,
@@ -90,9 +87,9 @@
         }
         return elev >= 0 ? 12 : 10;
       },
-      puttingTip: '카카오 퀀텀은 동일 등급 대비 체감 그린이 약간 빠르고 1컵 폭이 골프존의 약 2/3 느낌입니다. 골프존 감각보다 약 25~30% 덜 보거나 확실히 지나가게 치세요.',
-      approachTip: '퀀텀은 실제 잔디와 유사하게 러프 페널티(-15%)와 스핀 감소를 반영합니다. 그린 주변 9플레이트 경사 발디딤을 꼭 확인하세요.',
-      fairwayTip: '카카오 퀀텀은 9개 가변 스윙플레이트로 발끝 오르막/내리막 구질 변화가 뚜렷합니다. 경사지에서는 반 클럽 여유 있게 잡으세요.'
+      puttingTip: '카카오 퀀텀은 동일 등급 대비 체감 그린이 약간 빠르고 1컵 폭이 골프존의 약 2/3 느낌입니다. 골프존 감각보다 약 25~30% 덜 보거나 지나가게 치세요.',
+      approachTip: '퀀텀은 러프 페널티(-15%)와 스핀 감소를 현실적으로 반영합니다. 9분할 플레이트 발디딤 경사를 꼭 확인하세요.',
+      fairwayTip: '카카오 퀀텀 9개 가변 스윙플레이트는 발끝 경사 구질 변화가 뚜렷하므로 경사지에서 반 클럽 여유를 두세요.'
     }
   };
 
@@ -145,6 +142,7 @@
   const defaultState = {
     brand: 'golfzon_plus',
     activeTab: 'putting',
+    subTabs: { putt: 'ctrl', app: 'dist', fw: 'wind' },
     matAdjust: 0,
     calSpeed10m: 4.6,
     greenId: 'sfast',
@@ -184,7 +182,9 @@
       const raw = localStorage.getItem(STORAGE_KEY);
       if (!raw) return JSON.parse(JSON.stringify(defaultState));
       const parsed = JSON.parse(raw);
-      return Object.assign(JSON.parse(JSON.stringify(defaultState)), parsed);
+      const merged = Object.assign(JSON.parse(JSON.stringify(defaultState)), parsed);
+      merged.subTabs = Object.assign({ putt: 'ctrl', app: 'dist', fw: 'wind' }, parsed.subTabs || {});
+      return merged;
     } catch (e) {
       return JSON.parse(JSON.stringify(defaultState));
     }
@@ -194,6 +194,22 @@
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
     } catch (e) {}
+  }
+
+  function tapHaptic() {
+    try {
+      if (navigator.vibrate) navigator.vibrate(6);
+    } catch (e) {}
+  }
+
+  let toastTimer = null;
+  function showToast(msg) {
+    const el = document.getElementById('toast');
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove('show'), 1700);
   }
 
   function updateSliderFill(el) {
@@ -228,9 +244,6 @@
   }
 
   function renderBrandHeader() {
-    const b = getBrand();
-    document.getElementById('brand-badge').textContent = b.badge;
-    document.getElementById('brand-subtitle').textContent = b.subtitle;
     document.getElementById('mat-badge').textContent = (state.matAdjust > 0 ? '+' : '') + state.matAdjust + '%';
     document.querySelectorAll('.brand-btn').forEach(btn => {
       btn.dataset.active = String(btn.dataset.brand === state.brand);
@@ -243,6 +256,19 @@
     });
     document.querySelectorAll('.tab-panel').forEach(sec => {
       sec.hidden = sec.id !== 'tab-' + state.activeTab;
+    });
+    renderSubTabs();
+  }
+
+  function renderSubTabs() {
+    ['putt', 'app', 'fw'].forEach(group => {
+      const current = state.subTabs[group];
+      document.querySelectorAll(`[data-subtab^="${group}:"]`).forEach(btn => {
+        const sub = btn.dataset.subtab.split(':')[1];
+        btn.dataset.active = String(sub === current);
+        const panel = document.getElementById(`subview-${group}-${sub}`);
+        if (panel) panel.hidden = sub !== current;
+      });
     });
   }
 
@@ -259,6 +285,7 @@
       btn.dataset.active = String(g.id === current.id);
       btn.textContent = `${g.label} ${g.stimp.toFixed(1)}`;
       btn.addEventListener('click', () => {
+        tapHaptic();
         state.greenId = g.id;
         saveState();
         renderPutting();
@@ -280,17 +307,17 @@
     const dirLabel = sign === 0 ? '직진' : (sign < 0 ? `좌 ${aimCups.toFixed(1)}컵` : `우 ${aimCups.toFixed(1)}컵`);
 
     svg.innerHTML = `
-      <rect x="8" y="8" width="324" height="72" rx="12" fill="#0d1110" stroke="rgba(255,255,255,0.09)" stroke-width="1"/>
+      <rect x="8" y="8" width="324" height="72" rx="12" fill="#0b0f0d" stroke="rgba(255,255,255,0.09)" stroke-width="1"/>
       <line x1="8" y1="18" x2="332" y2="18" stroke="rgba(255,255,255,0.12)" stroke-dasharray="4 4" stroke-width="1"/>
       <line x1="${cx}" y1="8" x2="${cx}" y2="80" stroke="rgba(255,255,255,0.18)" stroke-dasharray="3 3" stroke-width="1"/>
       <line x1="${cx - 52}" y1="8" x2="${cx - 52}" y2="80" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
       <line x1="${cx + 52}" y1="8" x2="${cx + 52}" y2="80" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
-      <line x1="${cx}" y1="${ballY}" x2="${targetX}" y2="${targetY}" stroke="#2bd576" stroke-width="2.4" stroke-linecap="round"/>
-      <circle cx="${targetX}" cy="${targetY}" r="5" fill="#d8b77a"/>
-      <circle cx="${cx}" cy="${ballY}" r="5" fill="#f3f6f4" stroke="#2bd576" stroke-width="2"/>
-      <text x="18" y="32" fill="#5f6d65" font-size="11" font-family="sans-serif">매트 끝선</text>
-      <text x="18" y="72" fill="#5f6d65" font-size="11" font-family="sans-serif">공 위치</text>
-      <text x="${Math.min(266, Math.max(76, targetX))}" y="47" text-anchor="middle" fill="#f3f6f4" font-size="12" font-weight="700" font-family="monospace">${dirLabel}</text>
+      <line x1="${cx}" y1="${ballY}" x2="${targetX}" y2="${targetY}" stroke="#2ee07f" stroke-width="2.4" stroke-linecap="round"/>
+      <circle cx="${targetX}" cy="${targetY}" r="5" fill="#dfb979"/>
+      <circle cx="${cx}" cy="${ballY}" r="5" fill="#f4f7f5" stroke="#2ee07f" stroke-width="2"/>
+      <text x="18" y="32" fill="#5b6961" font-size="11" font-family="sans-serif">매트 끝선</text>
+      <text x="18" y="72" fill="#5b6961" font-size="11" font-family="sans-serif">공 위치</text>
+      <text x="${Math.min(266, Math.max(76, targetX))}" y="47" text-anchor="middle" fill="#f4f7f5" font-size="12" font-weight="700" font-family="monospace">${dirLabel}</text>
     `;
   }
 
@@ -320,7 +347,7 @@
 
     document.getElementById('putt-ballspeed').textContent = ballSpeed.toFixed(2);
     document.getElementById('putt-eff-dist').textContent = effDist.toFixed(1);
-    document.getElementById('putt-head-est').textContent = `백스트로크 ≈ ${heads.toFixed(1)} 헤드`;
+    document.getElementById('putt-head-est').textContent = `${heads.toFixed(1)} 헤드`;
 
     const signElev = elev >= 0 ? `+${elevAdj.toFixed(2)}` : `${elevAdj.toFixed(2)}`;
     const extraStr = (fringeAdj ? ' +프린지' : '') + (attackDistAdj ? ` +공격${attackDistAdj}` : '');
@@ -332,7 +359,7 @@
     updateSliderFill(distSlider);
 
     const elevEl = document.getElementById('putt-elev-val');
-    elevEl.textContent = elev === 0 ? '0.00 m (평지)' : (elev > 0 ? `+${elev.toFixed(2)} m (오르막)` : `${elev.toFixed(2)} m (내리막)`);
+    elevEl.textContent = elev === 0 ? '0.00 m' : (elev > 0 ? `+${elev.toFixed(2)} m` : `${elev.toFixed(2)} m`);
     elevEl.classList.toggle('is-up', elev > 0);
     elevEl.classList.toggle('is-down', elev < 0);
     const elevSlider = document.getElementById('putt-elev-slider');
@@ -367,13 +394,13 @@
     const cm10 = grid10 * 5.0;
     const cm5 = grid5 * 5.0;
 
-    const aimSum = document.getElementById('putt-aim-summary');
-    if (state.cupDir === 'C' || aimCups <= 0) {
-      aimSum.textContent = '정면 직진';
-    } else {
-      const kakaoNote = state.brand === 'kakao_quantum' ? ` (체감 ${adjustedCups.toFixed(1)}컵)` : '';
-      aimSum.textContent = `${dirLabel} ${aimCups.toFixed(1)}컵${kakaoNote}`;
-    }
+    const aimText = (state.cupDir === 'C' || aimCups <= 0)
+      ? '정면 직진'
+      : `${dirLabel} ${aimCups.toFixed(1)}컵${state.brand === 'kakao_quantum' ? ` (체감 ${adjustedCups.toFixed(1)})` : ''}`;
+
+    document.getElementById('putt-aim-summary').textContent = aimText;
+    document.getElementById('putt-aim-badge-2').textContent = aimText;
+    document.getElementById('putt-hud-green').textContent = `${g.label} ${g.stimp.toFixed(1)} · 10° ${grid10.toFixed(2)}칸`;
     document.getElementById('putt-line-10').textContent = `${grid10.toFixed(2)} 칸 (${cm10.toFixed(1)} cm)`;
     document.getElementById('putt-line-5').textContent = `${grid5.toFixed(2)} 칸 (${cm5.toFixed(1)} cm)`;
     document.getElementById('putt-brand-tip').textContent = b.puttingTip;
@@ -398,6 +425,7 @@
         <td class="r" style="color:var(--text-2);">${vUp.toFixed(2)} m/s</td>
       `;
       tr.addEventListener('click', () => {
+        tapHaptic();
         state.puttDist = d;
         saveState();
         renderPutting();
@@ -415,9 +443,9 @@
     const lieMap = {
       fairway: { label: '페어웨이', loss: 0, extraRoll: 0 },
       fringe: { label: '그린 에지', loss: 0, extraRoll: 1.5 },
-      rough: { label: `러프 (-${Math.round(b.roughLoss * 100)}%)`, loss: b.roughLoss, extraRoll: b.roughExtraRoll },
-      deep_rough: { label: `딥러프 (-${Math.round(b.deepRoughLoss * 100)}%)`, loss: b.deepRoughLoss, extraRoll: b.deepRoughExtraRoll },
-      bunker: { label: `그린 벙커 (-${Math.round(b.bunkerLoss * 100)}%)`, loss: b.bunkerLoss, extraRoll: 2.0 * b.spinRollFactor }
+      rough: { label: `러프 -${Math.round(b.roughLoss * 100)}%`, loss: b.roughLoss, extraRoll: b.roughExtraRoll },
+      deep_rough: { label: `딥러프 -${Math.round(b.deepRoughLoss * 100)}%`, loss: b.deepRoughLoss, extraRoll: b.deepRoughExtraRoll },
+      bunker: { label: `벙커 -${Math.round(b.bunkerLoss * 100)}%`, loss: b.bunkerLoss, extraRoll: 2.0 * b.spinRollFactor }
     };
     const lie = lieMap[state.appLie] || lieMap.fairway;
 
@@ -428,7 +456,6 @@
     }[state.appTraj];
 
     const slopeMult = { up: 0.65, flat: 1.0, down: 1.45 }[state.appGreenSlope];
-
     const baseRoll = effTotal * trajRatio.roll * slopeMult * (state.appTraj === 'chip' ? 1.0 : b.spinRollFactor);
     const estRoll = Math.min(effTotal * 0.65, baseRoll + lie.extraRoll);
     const landCarry = Math.max(2, effTotal - estRoll);
@@ -464,9 +491,9 @@
 
     const candidates = [];
     const clockNames = [
-      { key: 'c7', label: '7시 스윙' },
-      { key: 'c8', label: '8시 스윙' },
-      { key: 'c9', label: '9시 스윙' },
+      { key: 'c7', label: '7시' },
+      { key: 'c8', label: '8시' },
+      { key: 'c9', label: '9시' },
       { key: 'full', label: '풀스윙' }
     ];
     state.wedges.forEach(w => {
@@ -482,6 +509,9 @@
     });
     candidates.sort((a, b) => a.diff - b.diff);
     const top2 = candidates.slice(0, 2);
+    if (top2[0]) {
+      document.getElementById('app-top-rec-pill').textContent = `추천 ${top2[0].wedge} ${top2[0].clock}`;
+    }
 
     document.getElementById('app-wedge-recs').innerHTML = top2.map((r, idx) => {
       const delta = Math.round(swingFeelCarry - r.carry);
@@ -494,25 +524,21 @@
       `;
     }).join('');
 
-    // ===== 어프로치 방향키 화면 돌리기 계산 (양수 = 화면 오른쪽 회전, 음수 = 화면 왼쪽 회전) =====
-    // 1) 그린 격자 흐름: 점이 왼쪽(L)으로 흐르면 높은 오른쪽(+)으로 돌리기
+    // 화면 돌리기 계산
     const flowSign = state.appSideFlow === 'L' ? 1 : (state.appSideFlow === 'R' ? -1 : 0);
     const levelBase = { 1: 0.7, 2: 1.5, 3: 2.5 }[state.appSideLevel] || 1.5;
     const rollScale = Math.min(1.6, Math.max(0.35, estRoll / 5.0));
     const flowAimRight = flowSign * levelBase * rollScale;
 
-    // 2) 발끝 경사: 발끝 오르막(공이 높음) -> 좌출발(훅) -> 화면 오른쪽(+) 돌리기
     const plateMult = state.brand === 'kakao_quantum' ? 1.12 : 1.0;
     const toeMag = Math.min(3.5, Math.max(0.8, dist * 0.045)) * plateMult;
     const toeAimRight = state.appToe === 'up' ? toeMag : (state.appToe === 'down' ? -toeMag : 0);
 
-    // 3) 횡풍: 우측풍(R, ←) -> 공이 왼쪽 밀림 -> 화면 오른쪽(+) 돌리기
     const windSign = state.appWindDir === 'R' ? 1 : (state.appWindDir === 'L' ? -1 : 0);
     const appWSpd = state.appWindDir === 'NONE' ? 0 : state.appWindSpeed;
     const windHeightFactor = dist < 18 ? 0.35 : 1.0;
     const windAimRight = windSign * appWSpd * (dist / 100) * 1.3 * windHeightFactor;
 
-    // 4) 오픈페이스(띄우기/벙커) 자동 보정: 페이스 열면 우측 출발 -> 화면 왼쪽(-) 돌리기
     const openBase = state.appLie === 'bunker' ? -1.4 : (state.appTraj === 'lob' ? -1.0 : 0);
     const openAimRight = openBase * Math.min(1.25, Math.max(0.7, dist / 25));
 
@@ -520,31 +546,35 @@
     const roundedAim = Math.round(totalAimRight * 2) / 2;
     const absAim = Math.abs(roundedAim).toFixed(1);
 
+    const hudAim = document.getElementById('app-hud-aim');
     const badgeEl = document.getElementById('app-aim-badge');
     const headEl = document.getElementById('app-aim-headline');
     const subEl = document.getElementById('app-aim-sub');
 
     if (Math.abs(roundedAim) < 0.25) {
-      badgeEl.textContent = '정면 그대로';
+      hudAim.textContent = '돌리지 말고 정면 공략';
+      hudAim.className = 'hud-strip-left emerald';
+      badgeEl.textContent = '0.0칸';
       headEl.textContent = '돌리지 말고 핀 정면 공략';
       headEl.style.color = 'var(--text)';
       subEl.textContent = '방향키 건드리지 말고 매트 정면으로 똑바로 스윙하세요';
     } else if (roundedAim > 0) {
-      badgeEl.textContent = `우측 ${absAim}칸 (${absAim}m)`;
+      hudAim.textContent = `▶ 오른쪽으로 ${absAim}칸 돌리기`;
+      hudAim.className = 'hud-strip-left emerald';
+      badgeEl.textContent = `우 +${absAim}칸`;
       headEl.textContent = `▶ 오른쪽으로 ${absAim}칸 돌리기`;
       headEl.style.color = 'var(--emerald)';
       subEl.textContent = `방향키 ▶ 눌러 깃발이 중앙선 왼쪽 ${absAim}칸에 오게 맞춘 뒤 똑바로 치세요`;
     } else {
-      badgeEl.textContent = `좌측 ${absAim}칸 (${absAim}m)`;
+      hudAim.textContent = `◀ 왼쪽으로 ${absAim}칸 돌리기`;
+      hudAim.className = 'hud-strip-left sand';
+      badgeEl.textContent = `좌 -${absAim}칸`;
       headEl.textContent = `◀ 왼쪽으로 ${absAim}칸 돌리기`;
       headEl.style.color = 'var(--sand)';
       subEl.textContent = `방향키 ◀ 눌러 깃발이 중앙선 오른쪽 ${absAim}칸에 오게 맞춘 뒤 똑바로 치세요`;
     }
 
-    const fmtPart = (label, v) => {
-      if (Math.abs(v) < 0.1) return null;
-      return `${label} ${v > 0 ? '우+' : '좌-'}${Math.abs(v).toFixed(1)}`;
-    };
+    const fmtPart = (label, v) => Math.abs(v) < 0.1 ? null : `${label} ${v > 0 ? '우+' : '좌-'}${Math.abs(v).toFixed(1)}`;
     const parts = [
       fmtPart('그린', flowAimRight),
       fmtPart('발끝', toeAimRight),
@@ -553,16 +583,14 @@
     ].filter(Boolean);
     document.getElementById('app-aim-breakdown').textContent = parts.length ? parts.join(' · ') : '보정 요소 없음 (정면)';
 
-    // Controls active state
     document.querySelectorAll('.app-flow-btn').forEach(btn => {
       btn.dataset.active = String(btn.dataset.appFlow === state.appSideFlow);
     });
-    const lvlRow = document.getElementById('app-flow-level-row');
-    lvlRow.hidden = state.appSideFlow === 'C';
+    document.getElementById('app-flow-level-row').hidden = state.appSideFlow === 'C';
     document.querySelectorAll('.app-flow-lvl-btn').forEach(btn => {
       btn.dataset.active = String(Number(btn.dataset.flowLvl) === state.appSideLevel);
     });
-    const flowTextMap = { C: '흐름 없음', L: '점이 왼쪽으로 흐름 → 우측 공략', R: '점이 오른쪽으로 흐름 → 좌측 공략' };
+    const flowTextMap = { C: '흐름 없음', L: '왼쪽 흐름 → 우측 조준', R: '오른쪽 흐름 → 좌측 조준' };
     document.getElementById('app-flow-val').textContent = flowTextMap[state.appSideFlow] || '흐름 없음';
 
     document.querySelectorAll('.app-toe-btn').forEach(btn => {
@@ -571,16 +599,14 @@
     document.querySelectorAll('.app-wind-btn').forEach(btn => {
       btn.dataset.active = String(btn.dataset.appWind === state.appWindDir);
     });
-    const appWindText = state.appWindDir === 'NONE' || appWSpd === 0
+    document.getElementById('app-wind-val').textContent = (state.appWindDir === 'NONE' || appWSpd === 0)
       ? '없음'
       : `${state.appWindDir === 'L' ? '좌측풍' : '우측풍'} ${appWSpd.toFixed(1)} m/s`;
-    document.getElementById('app-wind-val').textContent = appWindText;
     const appWindSlider = document.getElementById('app-wind-slider');
     appWindSlider.value = state.appWindSpeed;
     updateSliderFill(appWindSlider);
 
     renderApproachAimSvg(roundedAim, state.appSideFlow);
-
     document.getElementById('app-tip').textContent = b.approachTip;
     renderWedgeMatrix();
   }
@@ -590,7 +616,6 @@
     const cx = 170;
     const pxPerCell = 24;
     const clampedAim = Math.max(-5, Math.min(5, aimRight));
-    // 화면을 오른쪽(+)으로 돌리면 깃발은 화면 왼쪽(-)에 보임
     const flagX = cx - clampedAim * pxPerCell;
     const pinY = 58;
 
@@ -598,43 +623,38 @@
     for (let i = -5; i <= 5; i++) {
       const gx = cx + i * pxPerCell;
       const isCenter = i === 0;
-      gridLines += `<line x1="${gx}" y1="12" x2="${gx}" y2="92" stroke="${isCenter ? '#2bd576' : 'rgba(255,255,255,0.08)'}" stroke-width="${isCenter ? 1.8 : 1}" ${isCenter ? 'stroke-dasharray="4 3"' : ''}/>`;
+      gridLines += `<line x1="${gx}" y1="12" x2="${gx}" y2="92" stroke="${isCenter ? '#2ee07f' : 'rgba(255,255,255,0.08)'}" stroke-width="${isCenter ? 1.8 : 1}" ${isCenter ? 'stroke-dasharray="4 3"' : ''}/>`;
     }
 
     let flowArrows = '';
-    if (flowDir === 'L') {
-      flowArrows = `<text x="26" y="84" fill="#5ca8e6" font-size="11" font-family="sans-serif">← 점 흐름</text>`;
-    } else if (flowDir === 'R') {
-      flowArrows = `<text x="252" y="84" fill="#5ca8e6" font-size="11" font-family="sans-serif">점 흐름 →</text>`;
-    }
+    if (flowDir === 'L') flowArrows = `<text x="24" y="85" fill="#62b0ed" font-size="11" font-family="sans-serif">← 점 흐름</text>`;
+    else if (flowDir === 'R') flowArrows = `<text x="252" y="85" fill="#62b0ed" font-size="11" font-family="sans-serif">점 흐름 →</text>`;
 
     const absAim = Math.abs(aimRight).toFixed(1);
     let spanMarkup = '';
     if (Math.abs(aimRight) >= 0.25) {
       const midX = (cx + flagX) / 2;
       spanMarkup = `
-        <line x1="${flagX}" y1="74" x2="${cx}" y2="74" stroke="#d8b77a" stroke-width="2"/>
-        <circle cx="${flagX}" cy="74" r="2.5" fill="#d8b77a"/>
-        <circle cx="${cx}" cy="74" r="2.5" fill="#d8b77a"/>
-        <text x="${midX}" y="89" text-anchor="middle" fill="#d8b77a" font-size="11.5" font-weight="700" font-family="monospace">${absAim}칸</text>
+        <line x1="${flagX}" y1="74" x2="${cx}" y2="74" stroke="#dfb979" stroke-width="2"/>
+        <circle cx="${flagX}" cy="74" r="2.5" fill="#dfb979"/>
+        <circle cx="${cx}" cy="74" r="2.5" fill="#dfb979"/>
+        <text x="${midX}" y="89" text-anchor="middle" fill="#dfb979" font-size="11.5" font-weight="700" font-family="monospace">${absAim}칸</text>
       `;
     }
 
     svg.innerHTML = `
-      <rect x="8" y="8" width="324" height="88" rx="12" fill="#0d1110" stroke="rgba(255,255,255,0.09)" stroke-width="1"/>
+      <rect x="8" y="8" width="324" height="88" rx="12" fill="#0b0f0d" stroke="rgba(255,255,255,0.09)" stroke-width="1"/>
       <line x1="8" y1="36" x2="332" y2="36" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
       <line x1="8" y1="60" x2="332" y2="60" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
       ${gridLines}
       ${flowArrows}
-      <!-- 화면 중앙선(내가 칠 방향) -->
-      <circle cx="${cx}" cy="${pinY}" r="5.5" fill="rgba(43,213,118,0.2)" stroke="#2bd576" stroke-width="2"/>
-      <text x="${cx}" y="24" text-anchor="middle" fill="#2bd576" font-size="11" font-weight="700" font-family="sans-serif">정면 스윙선</text>
-      <!-- 빨간 깃발 (화면상 핀 위치) -->
-      <circle cx="${flagX}" cy="${pinY}" r="3.5" fill="#ea6c5d"/>
-      <line x1="${flagX}" y1="${pinY}" x2="${flagX}" y2="${pinY - 24}" stroke="#f3f6f4" stroke-width="2" stroke-linecap="round"/>
-      <polygon points="${flagX},${pinY - 24} ${flagX + 13},${pinY - 19} ${flagX},${pinY - 14}" fill="#ea6c5d"/>
+      <circle cx="${cx}" cy="${pinY}" r="5.5" fill="rgba(46,224,127,0.2)" stroke="#2ee07f" stroke-width="2"/>
+      <text x="${cx}" y="24" text-anchor="middle" fill="#2ee07f" font-size="11" font-weight="700" font-family="sans-serif">정면 스윙선</text>
+      <circle cx="${flagX}" cy="${pinY}" r="3.5" fill="#ef7161"/>
+      <line x1="${flagX}" y1="${pinY}" x2="${flagX}" y2="${pinY - 24}" stroke="#f4f7f5" stroke-width="2" stroke-linecap="round"/>
+      <polygon points="${flagX},${pinY - 24} ${flagX + 13},${pinY - 19} ${flagX},${pinY - 14}" fill="#ef7161"/>
       ${spanMarkup}
-      <text x="16" y="24" fill="#5f6d65" font-size="10.5" font-family="sans-serif">1칸=1m</text>
+      <text x="16" y="24" fill="#5b6961" font-size="10.5" font-family="sans-serif">1칸=1m</text>
     `;
   }
 
@@ -718,12 +738,15 @@
     const aimBadge = document.getElementById('fw-aim-badge');
     if (Math.abs(totalAimRight) < 0.8) {
       aimText.textContent = '핀 정면 공략';
+      aimText.className = 'hud-strip-left emerald';
       aimBadge.textContent = '0m';
     } else if (totalAimRight > 0) {
-      aimText.textContent = `우측으로 ${totalAimRight.toFixed(1)}m 에이밍`;
+      aimText.textContent = `▶ 우측으로 ${totalAimRight.toFixed(1)}m 에이밍`;
+      aimText.className = 'hud-strip-left emerald';
       aimBadge.textContent = `우 +${Math.round(totalAimRight)}m`;
     } else {
-      aimText.textContent = `좌측으로 ${Math.abs(totalAimRight).toFixed(1)}m 에이밍`;
+      aimText.textContent = `◀ 좌측으로 ${Math.abs(totalAimRight).toFixed(1)}m 에이밍`;
+      aimText.className = 'hud-strip-left sand';
       aimBadge.textContent = `좌 ${Math.round(totalAimRight)}m`;
     }
 
@@ -796,6 +819,7 @@
         <span class="miss-count ${count > 0 ? 'has-val' : ''}">${count}</span>
       `;
       btn.addEventListener('click', () => {
+        tapHaptic();
         state.misses[item.id] = (state.misses[item.id] || 0) + 1;
         saveState();
         renderSettings();
@@ -805,10 +829,10 @@
 
     const summaryEl = document.getElementById('miss-summary');
     if (totalMiss === 0) {
-      summaryEl.textContent = '샷 미스를 탭해 기록하면 오늘 타수를 가장 많이 잃은 구간을 요약해 드립니다.';
+      summaryEl.textContent = '샷 미스를 탭하면 오늘 취약 구간을 요약해 드립니다.';
     } else {
       const pct = Math.round((topCount / totalMiss) * 100);
-      summaryEl.innerHTML = `총 미스 <strong style="color:var(--text);">${totalMiss}회</strong> 중 1위는 <strong style="color:var(--up);">${topItem.label} (${topCount}회 · ${pct}%)</strong>입니다.`;
+      summaryEl.innerHTML = `총 미스 <strong style="color:var(--text);">${totalMiss}회</strong> 중 1위는 <strong style="color:var(--up);">${topItem.label} (${topCount}회 · ${pct}%)</strong>`;
     }
 
     const bagGrid = document.getElementById('bag-grid');
@@ -842,16 +866,19 @@
     renderSettings();
   }
 
-  // Bindings
+  // Brand & Topbar Bindings
   document.querySelectorAll('.brand-btn').forEach(btn => {
     btn.addEventListener('click', () => {
+      tapHaptic();
       state.brand = btn.dataset.brand;
       saveState();
       renderAll();
+      showToast(`${getBrand().name} 모드`);
     });
   });
 
   document.getElementById('mat-minus').addEventListener('click', () => {
+    tapHaptic();
     state.matAdjust = Math.max(-10, state.matAdjust - 2);
     saveState();
     renderBrandHeader();
@@ -859,14 +886,17 @@
   });
 
   document.getElementById('mat-plus').addEventListener('click', () => {
+    tapHaptic();
     state.matAdjust = Math.min(10, state.matAdjust + 2);
     saveState();
     renderBrandHeader();
     renderPutting();
   });
 
+  // Main Tabs & Subtabs
   document.querySelectorAll('.nav-btn').forEach(btn => {
     btn.addEventListener('click', () => {
+      tapHaptic();
       state.activeTab = btn.dataset.tab;
       saveState();
       renderTabs();
@@ -874,6 +904,59 @@
     });
   });
 
+  document.querySelectorAll('.subtab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      tapHaptic();
+      const [group, sub] = btn.dataset.subtab.split(':');
+      state.subTabs[group] = sub;
+      saveState();
+      renderSubTabs();
+    });
+  });
+
+  // Quick Reset Button (Always Visible Top-Right)
+  document.getElementById('quick-reset-btn').addEventListener('click', () => {
+    tapHaptic();
+    if (state.activeTab === 'putting') {
+      state.puttDist = 5.0;
+      state.puttElev = 0.0;
+      state.cupDir = 'C';
+      state.cupCount = 0;
+      state.attackMode = 'std';
+      state.fringe = false;
+      saveState();
+      renderPutting();
+      showToast('퍼팅 입력값을 초기화했습니다');
+    } else if (state.activeTab === 'approach') {
+      state.appDist = 30;
+      state.appElev = 0;
+      state.appLie = 'fairway';
+      state.appTraj = 'pitch';
+      state.appGreenSlope = 'flat';
+      state.appSideFlow = 'C';
+      state.appSideLevel = 2;
+      state.appToe = 'flat';
+      state.appWindDir = 'NONE';
+      state.appWindSpeed = 0;
+      saveState();
+      renderApproach();
+      showToast('어프로치 입력값을 초기화했습니다');
+    } else if (state.activeTab === 'fairway') {
+      state.fwDist = 145;
+      state.fwElev = 0;
+      state.fwWindDir = 'NONE';
+      state.fwWindSpeed = 0;
+      state.fwLie = 'fairway';
+      state.fwToe = 'flat';
+      saveState();
+      renderFairway();
+      showToast('페어웨이 입력값을 초기화했습니다');
+    } else {
+      document.getElementById('reset-all-btn').click();
+    }
+  });
+
+  // Putting Bindings
   document.getElementById('putt-dist-slider').addEventListener('input', e => {
     state.puttDist = Number(e.target.value);
     saveState();
@@ -881,6 +964,7 @@
   });
   document.querySelectorAll('.putt-step-btn').forEach(btn => {
     btn.addEventListener('click', () => {
+      tapHaptic();
       const delta = Number(btn.dataset.puttDist);
       state.puttDist = Math.min(25, Math.max(1, Math.round((state.puttDist + delta) * 2) / 2));
       saveState();
@@ -903,6 +987,7 @@
   });
   document.querySelectorAll('.putt-elev-btn').forEach(btn => {
     btn.addEventListener('click', () => {
+      tapHaptic();
       if (btn.dataset.puttElev === 'reset') {
         state.puttElev = 0;
       } else {
@@ -916,6 +1001,7 @@
 
   document.querySelectorAll('.cup-dir-btn').forEach(btn => {
     btn.addEventListener('click', () => {
+      tapHaptic();
       state.cupDir = btn.dataset.cupDir;
       if (state.cupDir === 'C') state.cupCount = 0;
       else if (state.cupCount === 0) state.cupCount = 2;
@@ -932,17 +1018,20 @@
   });
   document.querySelectorAll('.attack-btn').forEach(btn => {
     btn.addEventListener('click', () => {
+      tapHaptic();
       state.attackMode = btn.dataset.attack;
       saveState();
       renderPutting();
     });
   });
   document.getElementById('putt-fringe').addEventListener('change', e => {
+    tapHaptic();
     state.fringe = e.target.checked;
     saveState();
     renderPutting();
   });
 
+  // Approach Bindings
   document.getElementById('app-dist-slider').addEventListener('input', e => {
     state.appDist = Number(e.target.value);
     saveState();
@@ -950,6 +1039,7 @@
   });
   document.querySelectorAll('.app-preset-btn').forEach(btn => {
     btn.addEventListener('click', () => {
+      tapHaptic();
       state.appDist = Number(btn.dataset.appSet);
       saveState();
       renderApproach();
@@ -962,6 +1052,7 @@
   });
   document.querySelectorAll('.app-lie-btn').forEach(btn => {
     btn.addEventListener('click', () => {
+      tapHaptic();
       state.appLie = btn.dataset.appLie;
       saveState();
       renderApproach();
@@ -969,6 +1060,7 @@
   });
   document.querySelectorAll('.traj-btn').forEach(btn => {
     btn.addEventListener('click', () => {
+      tapHaptic();
       state.appTraj = btn.dataset.traj;
       saveState();
       renderApproach();
@@ -976,6 +1068,7 @@
   });
   document.querySelectorAll('.gslope-btn').forEach(btn => {
     btn.addEventListener('click', () => {
+      tapHaptic();
       state.appGreenSlope = btn.dataset.gslope;
       saveState();
       renderApproach();
@@ -983,6 +1076,7 @@
   });
   document.querySelectorAll('.app-flow-btn').forEach(btn => {
     btn.addEventListener('click', () => {
+      tapHaptic();
       state.appSideFlow = btn.dataset.appFlow;
       saveState();
       renderApproach();
@@ -990,6 +1084,7 @@
   });
   document.querySelectorAll('.app-flow-lvl-btn').forEach(btn => {
     btn.addEventListener('click', () => {
+      tapHaptic();
       state.appSideLevel = Number(btn.dataset.flowLvl);
       saveState();
       renderApproach();
@@ -997,6 +1092,7 @@
   });
   document.querySelectorAll('.app-toe-btn').forEach(btn => {
     btn.addEventListener('click', () => {
+      tapHaptic();
       state.appToe = btn.dataset.appToe;
       saveState();
       renderApproach();
@@ -1004,6 +1100,7 @@
   });
   document.querySelectorAll('.app-wind-btn').forEach(btn => {
     btn.addEventListener('click', () => {
+      tapHaptic();
       state.appWindDir = btn.dataset.appWind;
       if (state.appWindDir === 'NONE') state.appWindSpeed = 0;
       else if (state.appWindSpeed === 0) state.appWindSpeed = 3;
@@ -1018,7 +1115,15 @@
     saveState();
     renderApproach();
   });
+  document.getElementById('reset-wedge-btn').addEventListener('click', () => {
+    tapHaptic();
+    state.wedges = JSON.parse(JSON.stringify(DEFAULT_WEDGES));
+    saveState();
+    renderApproach();
+    showToast('웨지 클락표를 기본값으로 복원했습니다');
+  });
 
+  // Fairway Bindings
   document.getElementById('fw-dist-slider').addEventListener('input', e => {
     state.fwDist = Number(e.target.value);
     saveState();
@@ -1026,6 +1131,7 @@
   });
   document.querySelectorAll('.fw-delta-btn').forEach(btn => {
     btn.addEventListener('click', () => {
+      tapHaptic();
       state.fwDist = Math.min(270, Math.max(60, state.fwDist + Number(btn.dataset.fwDelta)));
       saveState();
       renderFairway();
@@ -1038,6 +1144,7 @@
   });
   document.querySelectorAll('.wind-btn').forEach(btn => {
     btn.addEventListener('click', () => {
+      tapHaptic();
       state.fwWindDir = btn.dataset.wind;
       if (state.fwWindDir === 'NONE') state.fwWindSpeed = 0;
       else if (state.fwWindSpeed === 0) state.fwWindSpeed = 3;
@@ -1054,6 +1161,7 @@
   });
   document.querySelectorAll('.fw-lie-btn').forEach(btn => {
     btn.addEventListener('click', () => {
+      tapHaptic();
       state.fwLie = btn.dataset.fwLie;
       saveState();
       renderFairway();
@@ -1061,6 +1169,7 @@
   });
   document.querySelectorAll('.toe-btn').forEach(btn => {
     btn.addEventListener('click', () => {
+      tapHaptic();
       state.fwToe = btn.dataset.toe;
       saveState();
       renderFairway();
@@ -1077,70 +1186,15 @@
     renderFairway();
   });
 
+  // Settings Bindings
   document.getElementById('cal-speed-slider').addEventListener('input', e => {
     state.calSpeed10m = Number(e.target.value);
     saveState();
     renderPutting();
     renderSettings();
   });
-  let toastTimer = null;
-  function showToast(msg) {
-    const el = document.getElementById('toast');
-    if (!el) return;
-    el.textContent = msg;
-    el.classList.add('show');
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => el.classList.remove('show'), 1800);
-  }
-
-  document.getElementById('reset-putt-shot').addEventListener('click', () => {
-    state.puttDist = 5.0;
-    state.puttElev = 0.0;
-    state.cupDir = 'C';
-    state.cupCount = 0;
-    state.attackMode = 'std';
-    state.fringe = false;
-    saveState();
-    renderPutting();
-    showToast('퍼팅 입력값을 초기화했습니다');
-  });
-
-  document.getElementById('reset-app-shot').addEventListener('click', () => {
-    state.appDist = 30;
-    state.appElev = 0;
-    state.appLie = 'fairway';
-    state.appTraj = 'pitch';
-    state.appGreenSlope = 'flat';
-    state.appSideFlow = 'C';
-    state.appSideLevel = 2;
-    state.appToe = 'flat';
-    state.appWindDir = 'NONE';
-    state.appWindSpeed = 0;
-    saveState();
-    renderApproach();
-    showToast('어프로치 입력값을 초기화했습니다');
-  });
-
-  document.getElementById('reset-wedge-btn').addEventListener('click', () => {
-    state.wedges = JSON.parse(JSON.stringify(DEFAULT_WEDGES));
-    saveState();
-    renderApproach();
-    showToast('웨지 클락표를 기본값으로 복원했습니다');
-  });
-
-  document.getElementById('reset-fw-shot').addEventListener('click', () => {
-    state.fwDist = 145;
-    state.fwElev = 0;
-    state.fwWindDir = 'NONE';
-    state.fwWindSpeed = 0;
-    state.fwLie = 'fairway';
-    state.fwToe = 'flat';
-    saveState();
-    renderFairway();
-    showToast('페어웨이 입력값을 초기화했습니다');
-  });
-
   document.getElementById('reset-cal-btn').addEventListener('click', () => {
+    tapHaptic();
     state.calSpeed10m = 4.6;
     state.matAdjust = 0;
     saveState();
@@ -1148,18 +1202,19 @@
     showToast('퍼팅 캘리브레이션을 표준으로 복원했습니다');
   });
   document.getElementById('reset-miss-btn').addEventListener('click', () => {
+    tapHaptic();
     state.misses = {};
     saveState();
     renderSettings();
     showToast('미스 트래커 기록을 초기화했습니다');
   });
   document.getElementById('reset-bag-btn').addEventListener('click', () => {
+    tapHaptic();
     state.bag = JSON.parse(JSON.stringify(DEFAULT_BAG));
     saveState();
     renderAll();
     showToast('내 클럽 비거리를 기본값으로 복원했습니다');
   });
-
   document.getElementById('reset-all-btn').addEventListener('click', () => {
     if (!window.confirm('내 클럽 비거리, 웨지표, 퍼팅 보정값 등 모든 설정을 처음 상태로 초기화할까요?')) {
       return;
@@ -1169,18 +1224,6 @@
     saveState();
     renderAll();
     showToast('앱 전체 설정을 초기화했습니다');
-  });
-
-  document.getElementById('quick-reset-btn').addEventListener('click', () => {
-    if (state.activeTab === 'putting') {
-      document.getElementById('reset-putt-shot').click();
-    } else if (state.activeTab === 'approach') {
-      document.getElementById('reset-app-shot').click();
-    } else if (state.activeTab === 'fairway') {
-      document.getElementById('reset-fw-shot').click();
-    } else {
-      document.getElementById('reset-all-btn').click();
-    }
   });
 
   renderAll();

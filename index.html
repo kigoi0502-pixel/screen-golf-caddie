@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="theme-color" content="#0a0d0c" />
-  <meta name="description" content="골프존 투비전 NX · NX 플러스 · 카카오 프렌즈 스크린 퀀텀 전용 모바일 스크린 골프 캐디 대시보드" />
+  <meta name="theme-color" content="#070908" />
+  <meta name="description" content="골프존 투비전 NX · NX 플러스 · 카카오 프렌즈 스크린 퀀텀 전용 모바일 스크린 골프 캐디 위젯 앱" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="스크린캐디" />
@@ -21,66 +21,152 @@
 <body>
   <div class="app-shell">
 
-    <!-- 상단 헤더 -->
+    <!-- 초슬림 네이티브 상단 바 -->
     <header class="topbar">
-      <div class="topbar-row">
-        <div class="brand-mark">
-          <h1 class="brand-title">
-            CADDIE
-            <span id="brand-badge" class="version-tag">NX</span>
-          </h1>
-          <p id="brand-subtitle" class="brand-sub">투비전 NX · 1클럽=6컵 · 빠름↑ ×15</p>
-        </div>
-        <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
-          <div class="mat-ctrl" aria-label="매트 속도 보정">
-            <button id="mat-minus" type="button" title="매트 느림 보정">−</button>
-            <span id="mat-badge">0%</span>
-            <button id="mat-plus" type="button" title="매트 빠름 보정">+</button>
-          </div>
-          <button id="quick-reset-btn" type="button" class="reset-pill" title="현재 탭 입력 초기화">
-            <svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
-            <span>초기화</span>
-          </button>
-        </div>
+      <div class="brand-segmented" role="tablist" aria-label="스크린 시스템">
+        <button type="button" data-brand="golfzon_nx" class="brand-btn seg-btn">NX</button>
+        <button type="button" data-brand="golfzon_plus" class="brand-btn seg-btn">NX+</button>
+        <button type="button" data-brand="kakao_quantum" class="brand-btn seg-btn">퀀텀</button>
       </div>
 
-      <div class="segmented" role="tablist" aria-label="스크린 시스템 선택">
-        <button type="button" data-brand="golfzon_nx" class="brand-btn seg-btn">투비전 NX</button>
-        <button type="button" data-brand="golfzon_plus" class="brand-btn seg-btn">투비전 NX+</button>
-        <button type="button" data-brand="kakao_quantum" class="brand-btn seg-btn">카카오 퀀텀</button>
+      <div class="top-actions">
+        <div class="mat-pill" aria-label="구장 매트 속도 보정">
+          <button id="mat-minus" type="button" title="매트 느림 보정">−</button>
+          <span id="mat-badge">0%</span>
+          <button id="mat-plus" type="button" title="매트 빠름 보정">+</button>
+        </div>
+        <button id="quick-reset-btn" type="button" class="icon-btn" title="현재 탭 입력 초기화" aria-label="초기화">
+          <svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+        </button>
       </div>
     </header>
 
     <main>
       <!-- ================= TAB 1: 퍼팅 ================= -->
       <section id="tab-putting" class="tab-panel">
-        <div class="panel panel-stack">
-          <div class="hero-meta">
-            <span id="putt-formula-badge" class="meta-pill">5.0m (0.0m, ×10)</span>
-            <span id="putt-head-est" class="meta-pill">백스트로크 ≈ 2.2 헤드</span>
-          </div>
+        <!-- 상단 고정 실시간 위젯 HUD -->
+        <div class="hud-sticky">
+          <div class="hud-widget">
+            <div class="hud-top-row">
+              <span id="putt-formula-badge" class="hud-tag">5.0m (+0.00m, ×10)</span>
+              <span id="putt-head-est" class="hud-tag sand">2.2 헤드</span>
+            </div>
 
-          <div class="hero-metrics">
-            <div class="metric">
-              <span class="metric-label">목표 볼스피드</span>
-              <div class="metric-value">
-                <span id="putt-ballspeed" class="num accent">3.25</span>
-                <span class="unit">m/s</span>
+            <div class="hud-grid-2">
+              <div class="hud-metric">
+                <span class="hud-label">목표 볼스피드</span>
+                <div class="hud-val">
+                  <span id="putt-ballspeed" class="big accent">3.25</span>
+                  <span class="unit">m/s</span>
+                </div>
+              </div>
+              <div class="hud-vdiv"></div>
+              <div class="hud-metric">
+                <span class="hud-label">공략 거리</span>
+                <div class="hud-val">
+                  <span id="putt-eff-dist" class="big">5.0</span>
+                  <span class="unit">m</span>
+                </div>
               </div>
             </div>
-            <div class="metric">
-              <span class="metric-label">공략 거리</span>
-              <div class="metric-value">
-                <span id="putt-eff-dist" class="num">5.0</span>
-                <span class="unit">m</span>
-              </div>
+
+            <div class="hud-footer-strip">
+              <span id="putt-aim-summary" class="hud-strip-left emerald">정면 직진</span>
+              <span id="putt-hud-green" class="hud-strip-right">약빠 2.6 · 10° 0.00칸</span>
             </div>
           </div>
+        </div>
 
-          <div class="ctrl-group">
-            <div class="aim-header">
-              <span class="aim-title">라이 조준 가이드</span>
-              <span id="putt-aim-summary" class="aim-result">정면 직진</span>
+        <!-- 제로 스크롤 서브뷰 전환 -->
+        <div class="subtabs" role="tablist">
+          <button type="button" data-subtab="putt:ctrl" class="subtab-btn">조작</button>
+          <button type="button" data-subtab="putt:aim" class="subtab-btn">조준선</button>
+          <button type="button" data-subtab="putt:table" class="subtab-btn">볼스피드표</button>
+        </div>
+
+        <!-- 서브뷰 1: 퍼팅 조작 (한 화면 완결) -->
+        <div id="subview-putt-ctrl" class="subview">
+          <div class="widget-card">
+            <div class="ctrl-group">
+              <div class="ctrl-head">
+                <span class="ctrl-label">그린 빠르기</span>
+                <span id="green-stimp-label" class="ctrl-readout">약빠 (2.6m)</span>
+              </div>
+              <div id="green-speed-chips" class="chip-row"></div>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="ctrl-group">
+              <div class="ctrl-head">
+                <span class="ctrl-label">남은 거리</span>
+                <span id="putt-dist-val" class="ctrl-readout">5.0 m</span>
+              </div>
+              <input id="putt-dist-slider" type="range" min="1" max="25" step="0.5" value="5" class="slider" />
+              <div class="grid-5">
+                <button type="button" data-putt-dist="-5" class="putt-step-btn step-btn">-5</button>
+                <button type="button" data-putt-dist="-1" class="putt-step-btn step-btn">-1</button>
+                <button type="button" data-putt-dist="-0.5" class="putt-step-btn step-btn">-0.5</button>
+                <button type="button" data-putt-dist="0.5" class="putt-step-btn step-btn">+0.5</button>
+                <button type="button" data-putt-dist="1" class="putt-step-btn step-btn">+1</button>
+              </div>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="ctrl-group">
+              <div class="ctrl-head">
+                <div class="ctrl-head-left">
+                  <span class="ctrl-label">높낮이 (0.01m)</span>
+                  <button type="button" data-putt-elev="reset" class="putt-elev-btn mini-pill">평지 0</button>
+                </div>
+                <span id="putt-elev-val" class="ctrl-readout">0.00 m</span>
+              </div>
+              <input id="putt-elev-slider" type="range" min="-1.00" max="1.00" step="0.01" value="0" class="slider" />
+              <div class="grid-5">
+                <button type="button" data-putt-elev="-0.10" class="putt-elev-btn step-btn">-0.10</button>
+                <button type="button" data-putt-elev="-0.01" class="putt-elev-btn step-btn">-0.01</button>
+                <input id="putt-elev-input" type="number" min="-1.00" max="1.00" step="0.01" value="0.00" inputmode="decimal" aria-label="높이 직접 입력" class="num-input" />
+                <button type="button" data-putt-elev="0.01" class="putt-elev-btn step-btn">+0.01</button>
+                <button type="button" data-putt-elev="0.10" class="putt-elev-btn step-btn">+0.10</button>
+              </div>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="ctrl-group">
+              <div class="ctrl-head">
+                <span class="ctrl-label">캐디 라이 (컵)</span>
+                <span id="putt-cup-val" class="ctrl-readout">직진 (0컵)</span>
+              </div>
+              <div class="grid-3">
+                <button type="button" data-cup-dir="L" class="cup-dir-btn chip">← 좌측</button>
+                <button type="button" data-cup-dir="C" class="cup-dir-btn chip">직진</button>
+                <button type="button" data-cup-dir="R" class="cup-dir-btn chip">우측 →</button>
+              </div>
+              <div style="display:flex;align-items:center;gap:8px;">
+                <input id="putt-cup-slider" type="range" min="0" max="12" step="0.5" value="0" class="slider" style="flex:1;" />
+                <span id="putt-club-equiv" class="hud-tag">0.0 클럽</span>
+              </div>
+              <div class="grid-3">
+                <button type="button" data-attack="std" class="attack-btn chip">그대로</button>
+                <button type="button" data-attack="one_one" class="attack-btn chip">1&amp;1 공식</button>
+                <button type="button" data-attack="half" class="attack-btn chip">절반(3m↓)</button>
+              </div>
+              <label class="toggle-row" style="padding-top:2px;">
+                <span>에이프런 / 프린지 (+1.2m)</span>
+                <input id="putt-fringe" type="checkbox" class="switch" />
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- 서브뷰 2: 매트 조준선 시각화 -->
+        <div id="subview-putt-aim" class="subview" hidden>
+          <div class="widget-card">
+            <div class="ctrl-head">
+              <span class="section-title">매트 출발각 조준 가이드</span>
+              <span id="putt-aim-badge-2" class="hud-tag sand">정면</span>
             </div>
             <div class="aim-lines">
               <div class="aim-cell">
@@ -97,431 +183,359 @@
           </div>
         </div>
 
-        <div class="panel panel-stack">
-          <div class="ctrl-head">
-            <span class="section-title">퍼팅 조건 입력</span>
-            <button id="reset-putt-shot" type="button" class="reset-pill">
-              <svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
-              <span>다음 홀 초기화</span>
-            </button>
-          </div>
-
-          <div class="ctrl-group">
+        <!-- 서브뷰 3: 거리별 볼스피드 치트시트 -->
+        <div id="subview-putt-table" class="subview" hidden>
+          <div class="widget-card">
             <div class="ctrl-head">
-              <span class="ctrl-label">그린 빠르기</span>
-              <span id="green-stimp-label" class="ctrl-readout">약빠 (2.6m)</span>
+              <h2 class="section-title">평지 거리별 볼스피드표</h2>
+              <span class="section-hint">행 탭 → 상단 HUD 즉시 반영</span>
             </div>
-            <div id="green-speed-chips" class="chip-row"></div>
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>거리</th>
+                  <th class="r">볼스피드</th>
+                  <th class="r">헤드</th>
+                  <th class="r">오르막 +0.1m</th>
+                </tr>
+              </thead>
+              <tbody id="putt-cheatsheet-body"></tbody>
+            </table>
           </div>
-
-          <div class="ctrl-group">
-            <div class="ctrl-head">
-              <span class="ctrl-label">남은 거리</span>
-              <span id="putt-dist-val" class="ctrl-readout">5.0 m</span>
-            </div>
-            <input id="putt-dist-slider" type="range" min="1" max="25" step="0.5" value="5" class="slider" />
-            <div class="grid-5">
-              <button type="button" data-putt-dist="-5" class="putt-step-btn step-btn">-5</button>
-              <button type="button" data-putt-dist="-1" class="putt-step-btn step-btn">-1</button>
-              <button type="button" data-putt-dist="-0.5" class="putt-step-btn step-btn">-0.5</button>
-              <button type="button" data-putt-dist="0.5" class="putt-step-btn step-btn">+0.5</button>
-              <button type="button" data-putt-dist="1" class="putt-step-btn step-btn">+1</button>
-            </div>
-          </div>
-
-          <div class="ctrl-group">
-            <div class="ctrl-head">
-              <span class="ctrl-label">높낮이 (0.01m 정밀 조절)</span>
-              <span id="putt-elev-val" class="ctrl-readout">0.00 m (평지)</span>
-            </div>
-            <input id="putt-elev-slider" type="range" min="-1.00" max="1.00" step="0.01" value="0" class="slider" />
-            <div class="grid-5">
-              <button type="button" data-putt-elev="-0.10" class="putt-elev-btn step-btn">-0.10</button>
-              <button type="button" data-putt-elev="-0.05" class="putt-elev-btn step-btn">-0.05</button>
-              <button type="button" data-putt-elev="reset" class="putt-elev-btn step-btn neutral">평지</button>
-              <button type="button" data-putt-elev="0.05" class="putt-elev-btn step-btn">+0.05</button>
-              <button type="button" data-putt-elev="0.10" class="putt-elev-btn step-btn">+0.10</button>
-            </div>
-            <div class="grid-5">
-              <button type="button" data-putt-elev="-0.02" class="putt-elev-btn step-btn">-0.02</button>
-              <button type="button" data-putt-elev="-0.01" class="putt-elev-btn step-btn">-0.01</button>
-              <input id="putt-elev-input" type="number" min="-1.00" max="1.00" step="0.01" value="0.00" inputmode="decimal" aria-label="높이 직접 입력" class="num-input" style="padding:6px 4px;text-align:center;font-size:12px;" />
-              <button type="button" data-putt-elev="0.01" class="putt-elev-btn step-btn">+0.01</button>
-              <button type="button" data-putt-elev="0.02" class="putt-elev-btn step-btn">+0.02</button>
-            </div>
-          </div>
-
-          <div class="divider"></div>
-
-          <div class="ctrl-group">
-            <div class="ctrl-head">
-              <span class="ctrl-label">캐디 라이 (좌/우 컵)</span>
-              <span id="putt-cup-val" class="ctrl-readout">직진 (0컵)</span>
-            </div>
-            <div class="grid-3">
-              <button type="button" data-cup-dir="L" class="cup-dir-btn chip">← 좌측</button>
-              <button type="button" data-cup-dir="C" class="cup-dir-btn chip">직진</button>
-              <button type="button" data-cup-dir="R" class="cup-dir-btn chip">우측 →</button>
-            </div>
-            <div style="display:flex;align-items:center;gap:10px;">
-              <input id="putt-cup-slider" type="range" min="0" max="12" step="0.5" value="0" class="slider" style="flex:1;" />
-              <span id="putt-club-equiv" class="meta-pill">0.0 클럽</span>
-            </div>
-            <div class="grid-3">
-              <button type="button" data-attack="std" class="attack-btn chip">캐디 그대로</button>
-              <button type="button" data-attack="one_one" class="attack-btn chip">1&amp;1 공식</button>
-              <button type="button" data-attack="half" class="attack-btn chip">절반 (3m↓)</button>
-            </div>
-            <label class="toggle-row">
-              <span>에이프런 / 프린지 퍼팅 (+1.2m)</span>
-              <input id="putt-fringe" type="checkbox" class="switch" />
-            </label>
-          </div>
-        </div>
-
-        <div class="panel">
-          <div class="table-head-row">
-            <h2 class="section-title">평지 거리별 볼스피드표</h2>
-            <span class="section-hint">행 탭 → 바로 적용</span>
-          </div>
-          <table class="data-table">
-            <thead>
-              <tr>
-                <th>거리</th>
-                <th class="r">볼스피드</th>
-                <th class="r">헤드</th>
-                <th class="r">오르막 +0.1m</th>
-              </tr>
-            </thead>
-            <tbody id="putt-cheatsheet-body"></tbody>
-          </table>
         </div>
       </section>
 
       <!-- ================= TAB 2: 어프로치 ================= -->
       <section id="tab-approach" class="tab-panel" hidden>
-        <div class="panel panel-stack">
-          <div class="hero-meta">
-            <span class="ctrl-label">어프로치 전략</span>
-            <span id="app-lie-badge" class="meta-pill">페어웨이</span>
-          </div>
+        <div class="hud-sticky">
+          <div class="hud-widget">
+            <div class="hud-top-row">
+              <span id="app-lie-badge" class="hud-tag">페어웨이</span>
+              <span id="app-top-rec-pill" class="hud-tag sand">54° 8시 스윙</span>
+            </div>
 
-          <div class="hero-metrics cols-3">
-            <div class="metric center">
-              <span class="metric-label">스윙 감각</span>
-              <div class="metric-value">
-                <span id="app-swing-carry" class="num sm accent">24</span>
-                <span class="unit">m</span>
+            <div class="hud-grid-3">
+              <div class="hud-metric center">
+                <span class="hud-label">스윙 감각</span>
+                <div class="hud-val">
+                  <span id="app-swing-carry" class="mid accent">24</span>
+                  <span class="unit">m</span>
+                </div>
+              </div>
+              <div class="hud-metric center">
+                <span class="hud-label">실제 캐리</span>
+                <div class="hud-val">
+                  <span id="app-land-carry" class="mid">24</span>
+                  <span class="unit">m</span>
+                </div>
+              </div>
+              <div class="hud-metric center">
+                <span class="hud-label">예상 런</span>
+                <div class="hud-val">
+                  <span id="app-roll" class="mid sand">6</span>
+                  <span class="unit">m</span>
+                </div>
               </div>
             </div>
-            <div class="metric center">
-              <span class="metric-label">실제 캐리</span>
-              <div class="metric-value">
-                <span id="app-land-carry" class="num sm">24</span>
-                <span class="unit">m</span>
-              </div>
-            </div>
-            <div class="metric center">
-              <span class="metric-label">예상 런</span>
-              <div class="metric-value">
-                <span id="app-roll" class="num sm sand">6</span>
-                <span class="unit">m</span>
-              </div>
+
+            <div class="hud-footer-strip">
+              <span id="app-hud-aim" class="hud-strip-left emerald">돌리지 말고 정면 공략</span>
+              <span id="app-aim-badge" class="hud-strip-right">0.0칸</span>
             </div>
           </div>
+        </div>
 
-          <div class="ctrl-group">
-            <span class="aim-title">내 웨지 클락 자동 매칭</span>
+        <div class="subtabs" role="tablist">
+          <button type="button" data-subtab="app:dist" class="subtab-btn">거리·라이</button>
+          <button type="button" data-subtab="app:aim" class="subtab-btn">화면 돌리기</button>
+          <button type="button" data-subtab="app:wedge" class="subtab-btn">웨지표</button>
+        </div>
+
+        <!-- 서브뷰 1: 거리 & 라이 -->
+        <div id="subview-app-dist" class="subview">
+          <div class="widget-card">
+            <div class="ctrl-group">
+              <div class="ctrl-head">
+                <span class="ctrl-label">핀까지 거리</span>
+                <span id="app-dist-val" class="ctrl-readout">30 m</span>
+              </div>
+              <input id="app-dist-slider" type="range" min="5" max="100" step="1" value="30" class="slider" />
+              <div class="grid-5">
+                <button type="button" data-app-set="15" class="app-preset-btn step-btn">15m</button>
+                <button type="button" data-app-set="25" class="app-preset-btn step-btn">25m</button>
+                <button type="button" data-app-set="40" class="app-preset-btn step-btn">40m</button>
+                <button type="button" data-app-set="60" class="app-preset-btn step-btn">60m</button>
+                <button type="button" data-app-set="80" class="app-preset-btn step-btn">80m</button>
+              </div>
+            </div>
+
+            <div class="ctrl-group">
+              <div class="ctrl-head">
+                <span class="ctrl-label">고저차</span>
+                <span id="app-elev-val" class="ctrl-readout">0 m</span>
+              </div>
+              <input id="app-elev-slider" type="range" min="-10" max="10" step="0.5" value="0" class="slider" />
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="ctrl-group">
+              <span class="ctrl-label">라이 상태</span>
+              <div class="grid-3">
+                <button type="button" data-app-lie="fairway" class="app-lie-btn chip">페어웨이</button>
+                <button type="button" data-app-lie="fringe" class="app-lie-btn chip">그린 에지</button>
+                <button type="button" data-app-lie="rough" class="app-lie-btn chip">러프</button>
+                <button type="button" data-app-lie="deep_rough" class="app-lie-btn chip">딥러프</button>
+                <button type="button" data-app-lie="bunker" class="app-lie-btn chip span-2">그린사이드 벙커</button>
+              </div>
+            </div>
+
+            <div class="grid-2">
+              <div class="ctrl-group">
+                <span class="ctrl-label">탄도</span>
+                <div class="grid-3">
+                  <button type="button" data-traj="chip" class="traj-btn chip">굴림</button>
+                  <button type="button" data-traj="pitch" class="traj-btn chip">표준</button>
+                  <button type="button" data-traj="lob" class="traj-btn chip">띄움</button>
+                </div>
+              </div>
+              <div class="ctrl-group">
+                <span class="ctrl-label">핀 앞 경사</span>
+                <div class="grid-3">
+                  <button type="button" data-gslope="up" class="gslope-btn chip">오름</button>
+                  <button type="button" data-gslope="flat" class="gslope-btn chip">평지</button>
+                  <button type="button" data-gslope="down" class="gslope-btn chip">내림</button>
+                </div>
+              </div>
+            </div>
+
             <div id="app-wedge-recs" class="rec-list"></div>
           </div>
+        </div>
 
-          <div class="divider"></div>
-
-          <!-- 초간단 화면 돌리기(방향키) 도우미 결과 -->
-          <div class="ctrl-group">
-            <div class="aim-header">
-              <span class="aim-title">방향키 화면 돌리기 가이드</span>
-              <span id="app-aim-badge" class="aim-result">정면 그대로</span>
+        <!-- 서브뷰 2: 방향키 화면 돌리기 -->
+        <div id="subview-app-aim" class="subview" hidden>
+          <div class="widget-card">
+            <div class="ctrl-group">
+              <div id="app-aim-headline" style="font-size:14.5px;font-weight:700;">돌리지 말고 핀 정면 공략</div>
+              <div id="app-aim-sub" class="tip-note">아래에서 보이는 대로 누르면 깃발 위치를 그림으로 알려줍니다</div>
             </div>
-            <div class="aim-banner">
-              <div>
-                <div id="app-aim-headline" style="font-size:14px;font-weight:700;color:var(--text);">돌리지 말고 핀 정면 공략</div>
-                <div id="app-aim-sub" class="aim-cell-label" style="margin-top:3px;color:var(--text-2);">아래에서 그린 흐름·발끝 경사를 누르면 바로 계산됩니다</div>
+            <svg id="app-aim-svg" viewBox="0 0 340 104" class="mat-svg" aria-label="어프로치 그린 격자 시각화"></svg>
+            <div id="app-aim-breakdown" class="hud-tag" style="text-align:center;">보정 요소 없음 (정면)</div>
+
+            <div class="divider"></div>
+
+            <div class="ctrl-group">
+              <div class="ctrl-head">
+                <span class="ctrl-label">① 그린 격자 점이 흐르는 방향</span>
+                <span id="app-flow-val" class="section-hint">흐름 없음</span>
+              </div>
+              <div class="grid-3">
+                <button type="button" data-app-flow="L" class="app-flow-btn chip">← 왼쪽 흐름</button>
+                <button type="button" data-app-flow="C" class="app-flow-btn chip">평평함</button>
+                <button type="button" data-app-flow="R" class="app-flow-btn chip">오른쪽 흐름 →</button>
+              </div>
+              <div id="app-flow-level-row" class="grid-3" hidden>
+                <button type="button" data-flow-lvl="1" class="app-flow-lvl-btn chip">약하게</button>
+                <button type="button" data-flow-lvl="2" class="app-flow-lvl-btn chip">보통</button>
+                <button type="button" data-flow-lvl="3" class="app-flow-lvl-btn chip">심하게</button>
               </div>
             </div>
-            <svg id="app-aim-svg" viewBox="0 0 340 104" class="mat-svg" aria-label="어프로치 그린 격자 화면 돌리기 시각화"></svg>
-            <div id="app-aim-breakdown" class="meta-pill" style="text-align:center;">그린 0 · 경사 0 · 바람 0</div>
-          </div>
 
-          <p id="app-tip" class="tip-note"></p>
-        </div>
+            <div class="ctrl-group">
+              <span class="ctrl-label">② 발끝 경사 (플레이트 기울기)</span>
+              <div class="grid-3">
+                <button type="button" data-app-toe="up" class="app-toe-btn chip">발끝 오르막</button>
+                <button type="button" data-app-toe="flat" class="app-toe-btn chip">평지</button>
+                <button type="button" data-app-toe="down" class="app-toe-btn chip">발끝 내리막</button>
+              </div>
+            </div>
 
-        <div class="panel panel-stack">
-          <div class="ctrl-head">
-            <span class="section-title">어프로치 조건 입력</span>
-            <button id="reset-app-shot" type="button" class="reset-pill">
-              <svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
-              <span>다음 홀 초기화</span>
-            </button>
-          </div>
-
-          <div class="ctrl-group">
-            <div class="ctrl-head">
-              <span class="ctrl-label">핀까지 거리</span>
-              <span id="app-dist-val" class="ctrl-readout">30 m</span>
+            <div class="ctrl-group">
+              <div class="ctrl-head">
+                <span class="ctrl-label">③ 옆바람 (횡풍)</span>
+                <span id="app-wind-val" class="ctrl-readout">없음</span>
+              </div>
+              <div class="grid-3">
+                <button type="button" data-app-wind="L" class="app-wind-btn chip">→ 좌측풍</button>
+                <button type="button" data-app-wind="NONE" class="app-wind-btn chip">없음</button>
+                <button type="button" data-app-wind="R" class="app-wind-btn chip">← 우측풍</button>
+              </div>
+              <input id="app-wind-slider" type="range" min="0" max="10" step="0.5" value="0" class="slider" />
             </div>
-            <input id="app-dist-slider" type="range" min="5" max="100" step="1" value="30" class="slider" />
-            <div class="grid-5">
-              <button type="button" data-app-set="15" class="app-preset-btn step-btn">15m</button>
-              <button type="button" data-app-set="25" class="app-preset-btn step-btn">25m</button>
-              <button type="button" data-app-set="40" class="app-preset-btn step-btn">40m</button>
-              <button type="button" data-app-set="60" class="app-preset-btn step-btn">60m</button>
-              <button type="button" data-app-set="80" class="app-preset-btn step-btn">80m</button>
-            </div>
-          </div>
-
-          <div class="ctrl-group">
-            <div class="ctrl-head">
-              <span class="ctrl-label">고저차</span>
-              <span id="app-elev-val" class="ctrl-readout">0 m</span>
-            </div>
-            <input id="app-elev-slider" type="range" min="-10" max="10" step="0.5" value="0" class="slider" />
-          </div>
-
-          <div class="ctrl-group">
-            <span class="ctrl-label">라이 상태</span>
-            <div class="grid-3">
-              <button type="button" data-app-lie="fairway" class="app-lie-btn chip">페어웨이</button>
-              <button type="button" data-app-lie="fringe" class="app-lie-btn chip">그린 에지</button>
-              <button type="button" data-app-lie="rough" class="app-lie-btn chip">러프</button>
-              <button type="button" data-app-lie="deep_rough" class="app-lie-btn chip">딥러프</button>
-              <button type="button" data-app-lie="bunker" class="app-lie-btn chip span-2">그린사이드 벙커</button>
-            </div>
-          </div>
-
-          <div class="divider"></div>
-
-          <div class="ctrl-group">
-            <span class="ctrl-label">탄도 전략</span>
-            <div class="grid-3">
-              <button type="button" data-traj="chip" class="traj-btn chip">굴리기</button>
-              <button type="button" data-traj="pitch" class="traj-btn chip">표준 피치</button>
-              <button type="button" data-traj="lob" class="traj-btn chip">띄우기 (오픈)</button>
-            </div>
-          </div>
-
-          <div class="ctrl-group">
-            <span class="ctrl-label">핀 앞 그린 경사 (앞뒤)</span>
-            <div class="grid-3">
-              <button type="button" data-gslope="up" class="gslope-btn chip">오르막</button>
-              <button type="button" data-gslope="flat" class="gslope-btn chip">평지</button>
-              <button type="button" data-gslope="down" class="gslope-btn chip">내리막</button>
-            </div>
-          </div>
-
-          <div class="divider"></div>
-
-          <!-- 화면 돌리기 초간단 3단계 입력 -->
-          <div class="ctrl-group">
-            <div class="ctrl-head">
-              <span class="ctrl-label">① 그린 격자 점이 흐르는 방향</span>
-              <span id="app-flow-val" class="section-hint">흐름 없음</span>
-            </div>
-            <div class="grid-3">
-              <button type="button" data-app-flow="L" class="app-flow-btn chip">← 왼쪽 흐름</button>
-              <button type="button" data-app-flow="C" class="app-flow-btn chip">평평함</button>
-              <button type="button" data-app-flow="R" class="app-flow-btn chip">오른쪽 흐름 →</button>
-            </div>
-            <div id="app-flow-level-row" class="grid-3" hidden>
-              <button type="button" data-flow-lvl="1" class="app-flow-lvl-btn chip">약하게 흐름</button>
-              <button type="button" data-flow-lvl="2" class="app-flow-lvl-btn chip">보통 흐름</button>
-              <button type="button" data-flow-lvl="3" class="app-flow-lvl-btn chip">심하게 흐름</button>
-            </div>
-          </div>
-
-          <div class="ctrl-group">
-            <span class="ctrl-label">② 발끝 경사 (플레이트 기울기)</span>
-            <div class="grid-3">
-              <button type="button" data-app-toe="up" class="app-toe-btn chip">발끝 오르막</button>
-              <button type="button" data-app-toe="flat" class="app-toe-btn chip">평지</button>
-              <button type="button" data-app-toe="down" class="app-toe-btn chip">발끝 내리막</button>
-            </div>
-          </div>
-
-          <div class="ctrl-group">
-            <div class="ctrl-head">
-              <span class="ctrl-label">③ 옆바람 (횡풍)</span>
-              <span id="app-wind-val" class="ctrl-readout">없음</span>
-            </div>
-            <div class="grid-3">
-              <button type="button" data-app-wind="L" class="app-wind-btn chip">→ 좌측풍</button>
-              <button type="button" data-app-wind="NONE" class="app-wind-btn chip">바람 없음</button>
-              <button type="button" data-app-wind="R" class="app-wind-btn chip">← 우측풍</button>
-            </div>
-            <input id="app-wind-slider" type="range" min="0" max="10" step="0.5" value="0" class="slider" />
           </div>
         </div>
 
-        <div class="panel">
-          <div class="table-head-row">
-            <h2 class="section-title">내 웨지 클락 매트릭스 (캐리 m)</h2>
-            <button id="reset-wedge-btn" type="button" class="text-action">기본값</button>
+        <!-- 서브뷰 3: 내 웨지 클락 매트릭스 -->
+        <div id="subview-app-wedge" class="subview" hidden>
+          <div class="widget-card">
+            <div class="ctrl-head">
+              <h2 class="section-title">내 웨지 클락 매트릭스 (캐리 m)</h2>
+              <button id="reset-wedge-btn" type="button" class="text-action">기본값</button>
+            </div>
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>웨지</th>
+                  <th class="c">7시</th>
+                  <th class="c">8시</th>
+                  <th class="c">9시</th>
+                  <th class="c">풀스윙</th>
+                </tr>
+              </thead>
+              <tbody id="wedge-matrix-body"></tbody>
+            </table>
+            <p id="app-tip" class="tip-note"></p>
           </div>
-          <table class="data-table">
-            <thead>
-              <tr>
-                <th>웨지</th>
-                <th class="c">7시</th>
-                <th class="c">8시</th>
-                <th class="c">9시</th>
-                <th class="c">풀스윙</th>
-              </tr>
-            </thead>
-            <tbody id="wedge-matrix-body"></tbody>
-          </table>
         </div>
       </section>
 
       <!-- ================= TAB 3: 페어웨이 ================= -->
       <section id="tab-fairway" class="tab-panel" hidden>
-        <div class="panel panel-stack">
-          <div class="hero-meta">
-            <span class="ctrl-label">원샷 통합 계산</span>
-            <span id="fw-breakdown" class="meta-pill">고저 0 · 바람 0 · 라이 0</span>
-          </div>
+        <div class="hud-sticky">
+          <div class="hud-widget">
+            <div class="hud-top-row">
+              <span id="fw-breakdown" class="hud-tag">고저 0 · 바람 0 · 라이 0</span>
+              <span id="fw-rec-sub" class="hud-tag sand">기준 145m</span>
+            </div>
 
-          <div class="hero-metrics">
-            <div class="metric">
-              <span class="metric-label">실제 공략 거리</span>
-              <div class="metric-value">
-                <span id="fw-eff-dist" class="num accent">145</span>
-                <span class="unit">m</span>
+            <div class="hud-grid-2">
+              <div class="hud-metric">
+                <span class="hud-label">실제 공략 거리</span>
+                <div class="hud-val">
+                  <span id="fw-eff-dist" class="big accent">145</span>
+                  <span class="unit">m</span>
+                </div>
+              </div>
+              <div class="hud-vdiv"></div>
+              <div class="hud-metric">
+                <span class="hud-label">추천 클럽</span>
+                <div class="hud-val">
+                  <span id="fw-rec-club" class="big sand">7I</span>
+                </div>
               </div>
             </div>
-            <div class="metric">
-              <span class="metric-label">추천 클럽</span>
-              <div class="metric-value">
-                <span id="fw-rec-club" class="num sand">7I</span>
-              </div>
-              <span id="fw-rec-sub" class="metric-sub">내 기준 145m</span>
-            </div>
-          </div>
 
-          <div class="aim-banner">
-            <div>
-              <div class="aim-cell-label">좌/우 에이밍 (바람 + 경사)</div>
-              <div id="fw-aim-text" style="font-size:13.5px;font-weight:700;margin-top:2px;">핀 정면 공략</div>
-            </div>
-            <span id="fw-aim-badge" class="aim-banner-badge">0m</span>
-          </div>
-
-          <p id="fw-tip" class="tip-note"></p>
-        </div>
-
-        <div class="panel panel-stack">
-          <div class="ctrl-head">
-            <span class="section-title">샷 조건 입력</span>
-            <button id="reset-fw-shot" type="button" class="reset-pill">
-              <svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
-              <span>다음 홀 초기화</span>
-            </button>
-          </div>
-
-          <div class="ctrl-group">
-            <div class="ctrl-head">
-              <span class="ctrl-label">남은 거리</span>
-              <span id="fw-dist-val" class="ctrl-readout">145 m</span>
-            </div>
-            <input id="fw-dist-slider" type="range" min="60" max="270" step="1" value="145" class="slider" />
-            <div class="grid-5">
-              <button type="button" data-fw-delta="-10" class="fw-delta-btn step-btn">-10</button>
-              <button type="button" data-fw-delta="-5" class="fw-delta-btn step-btn">-5</button>
-              <button type="button" data-fw-delta="-1" class="fw-delta-btn step-btn">-1</button>
-              <button type="button" data-fw-delta="5" class="fw-delta-btn step-btn">+5</button>
-              <button type="button" data-fw-delta="10" class="fw-delta-btn step-btn">+10</button>
-            </div>
-          </div>
-
-          <div class="ctrl-group">
-            <div class="ctrl-head">
-              <span class="ctrl-label">고저차</span>
-              <span id="fw-elev-val" class="ctrl-readout">0 m (평지)</span>
-            </div>
-            <input id="fw-elev-slider" type="range" min="-25" max="25" step="1" value="0" class="slider" />
-          </div>
-
-          <div class="divider"></div>
-
-          <div class="ctrl-group">
-            <div class="ctrl-head">
-              <span class="ctrl-label">바람 (스크린 화살표 방향)</span>
-              <span id="fw-wind-val" class="ctrl-readout">무풍 0.0 m/s</span>
-            </div>
-            <div class="wind-compass">
-              <button type="button" data-wind="NW" class="wind-btn chip">↘ 좌맞</button>
-              <button type="button" data-wind="N" class="wind-btn chip">↓ 맞바람</button>
-              <button type="button" data-wind="NE" class="wind-btn chip">↙ 우맞</button>
-              <button type="button" data-wind="W" class="wind-btn chip">→ 좌풍</button>
-              <button type="button" data-wind="NONE" class="wind-btn chip">무풍</button>
-              <button type="button" data-wind="E" class="wind-btn chip">← 우풍</button>
-              <button type="button" data-wind="SW" class="wind-btn chip">↗ 좌뒷</button>
-              <button type="button" data-wind="S" class="wind-btn chip">↑ 뒷바람</button>
-              <button type="button" data-wind="SE" class="wind-btn chip">↖ 우뒷</button>
-            </div>
-            <input id="fw-wind-slider" type="range" min="0" max="12" step="0.5" value="0" class="slider" />
-          </div>
-
-          <div class="divider"></div>
-
-          <div class="ctrl-group">
-            <span class="ctrl-label">라이 상태</span>
-            <div class="grid-3">
-              <button type="button" data-fw-lie="fairway" class="fw-lie-btn chip">페어웨이</button>
-              <button type="button" data-fw-lie="semi" class="fw-lie-btn chip">세미러프</button>
-              <button type="button" data-fw-lie="rough" class="fw-lie-btn chip">러프</button>
-              <button type="button" data-fw-lie="deep_rough" class="fw-lie-btn chip">딥러프</button>
-              <button type="button" data-fw-lie="fw_bunker" class="fw-lie-btn chip span-2">페어웨이 벙커</button>
-            </div>
-          </div>
-
-          <div class="ctrl-group">
-            <span class="ctrl-label">플레이트 발끝 경사</span>
-            <div class="grid-3">
-              <button type="button" data-toe="up" class="toe-btn chip">발끝 오르막</button>
-              <button type="button" data-toe="flat" class="toe-btn chip">평지</button>
-              <button type="button" data-toe="down" class="toe-btn chip">발끝 내리막</button>
+            <div class="hud-footer-strip">
+              <span id="fw-aim-text" class="hud-strip-left emerald">핀 정면 공략</span>
+              <span id="fw-aim-badge" class="hud-strip-right">0m</span>
             </div>
           </div>
         </div>
 
-        <div class="panel panel-stack">
-          <div class="ctrl-head">
-            <h2 class="section-title">파5 · 해저드 레이업 역산기</h2>
-            <span id="layup-result" class="aim-result">140m (7I)</span>
+        <div class="subtabs" role="tablist">
+          <button type="button" data-subtab="fw:wind" class="subtab-btn">거리·바람</button>
+          <button type="button" data-subtab="fw:lie" class="subtab-btn">라이·경사</button>
+          <button type="button" data-subtab="fw:layup" class="subtab-btn">레이업</button>
+        </div>
+
+        <!-- 서브뷰 1: 거리 & 바람 -->
+        <div id="subview-fw-wind" class="subview">
+          <div class="widget-card">
+            <div class="ctrl-group">
+              <div class="ctrl-head">
+                <span class="ctrl-label">남은 거리</span>
+                <span id="fw-dist-val" class="ctrl-readout">145 m</span>
+              </div>
+              <input id="fw-dist-slider" type="range" min="60" max="270" step="1" value="145" class="slider" />
+              <div class="grid-5">
+                <button type="button" data-fw-delta="-10" class="fw-delta-btn step-btn">-10</button>
+                <button type="button" data-fw-delta="-5" class="fw-delta-btn step-btn">-5</button>
+                <button type="button" data-fw-delta="-1" class="fw-delta-btn step-btn">-1</button>
+                <button type="button" data-fw-delta="5" class="fw-delta-btn step-btn">+5</button>
+                <button type="button" data-fw-delta="10" class="fw-delta-btn step-btn">+10</button>
+              </div>
+            </div>
+
+            <div class="ctrl-group">
+              <div class="ctrl-head">
+                <span class="ctrl-label">고저차</span>
+                <span id="fw-elev-val" class="ctrl-readout">0 m (평지)</span>
+              </div>
+              <input id="fw-elev-slider" type="range" min="-25" max="25" step="1" value="0" class="slider" />
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="ctrl-group">
+              <div class="ctrl-head">
+                <span class="ctrl-label">바람 (화살표 방향)</span>
+                <span id="fw-wind-val" class="ctrl-readout">무풍 0.0 m/s</span>
+              </div>
+              <div class="wind-compass">
+                <button type="button" data-wind="NW" class="wind-btn chip">↘ 좌맞</button>
+                <button type="button" data-wind="N" class="wind-btn chip">↓ 맞바람</button>
+                <button type="button" data-wind="NE" class="wind-btn chip">↙ 우맞</button>
+                <button type="button" data-wind="W" class="wind-btn chip">→ 좌풍</button>
+                <button type="button" data-wind="NONE" class="wind-btn chip">무풍</button>
+                <button type="button" data-wind="E" class="wind-btn chip">← 우풍</button>
+                <button type="button" data-wind="SW" class="wind-btn chip">↗ 좌뒷</button>
+                <button type="button" data-wind="S" class="wind-btn chip">↑ 뒷바람</button>
+                <button type="button" data-wind="SE" class="wind-btn chip">↖ 우뒷</button>
+              </div>
+              <input id="fw-wind-slider" type="range" min="0" max="12" step="0.5" value="0" class="slider" />
+            </div>
           </div>
-          <div class="grid-2">
-            <label class="ctrl-group" style="gap:5px;">
-              <span class="section-hint">핀까지 총 거리 (m)</span>
-              <input id="layup-total" type="number" min="100" max="400" value="220" class="num-input" />
-            </label>
-            <label class="ctrl-group" style="gap:5px;">
-              <span class="section-hint">남길 최애 거리 (m)</span>
-              <input id="layup-leave" type="number" min="20" max="130" value="80" class="num-input" />
-            </label>
+        </div>
+
+        <!-- 서브뷰 2: 라이 & 플레이트 경사 -->
+        <div id="subview-fw-lie" class="subview" hidden>
+          <div class="widget-card">
+            <div class="ctrl-group">
+              <span class="ctrl-label">라이 상태</span>
+              <div class="grid-3">
+                <button type="button" data-fw-lie="fairway" class="fw-lie-btn chip">페어웨이</button>
+                <button type="button" data-fw-lie="semi" class="fw-lie-btn chip">세미러프</button>
+                <button type="button" data-fw-lie="rough" class="fw-lie-btn chip">러프</button>
+                <button type="button" data-fw-lie="deep_rough" class="fw-lie-btn chip">딥러프</button>
+                <button type="button" data-fw-lie="fw_bunker" class="fw-lie-btn chip span-2">페어웨이 벙커</button>
+              </div>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="ctrl-group">
+              <span class="ctrl-label">플레이트 발끝 경사</span>
+              <div class="grid-3">
+                <button type="button" data-toe="up" class="toe-btn chip">발끝 오르막</button>
+                <button type="button" data-toe="flat" class="toe-btn chip">평지</button>
+                <button type="button" data-toe="down" class="toe-btn chip">발끝 내리막</button>
+              </div>
+            </div>
+
+            <p id="fw-tip" class="tip-note"></p>
+          </div>
+        </div>
+
+        <!-- 서브뷰 3: 레이업 역산기 -->
+        <div id="subview-fw-layup" class="subview" hidden>
+          <div class="widget-card">
+            <div class="ctrl-head">
+              <h2 class="section-title">파5 · 해저드 레이업 역산기</h2>
+              <span id="layup-result" class="hud-tag sand">140m (7I)</span>
+            </div>
+            <div class="grid-2">
+              <label class="ctrl-group" style="gap:4px;">
+                <span class="section-hint">핀까지 총 거리 (m)</span>
+                <input id="layup-total" type="number" min="100" max="400" value="220" class="num-input" />
+              </label>
+              <label class="ctrl-group" style="gap:4px;">
+                <span class="section-hint">남길 최애 거리 (m)</span>
+                <input id="layup-leave" type="number" min="20" max="130" value="80" class="num-input" />
+              </label>
+            </div>
           </div>
         </div>
       </section>
 
       <!-- ================= TAB 4: 내 설정 ================= -->
       <section id="tab-settings" class="tab-panel" hidden>
-        <div class="panel panel-stack">
+        <div class="widget-card">
           <div class="ctrl-head">
-            <h2 class="section-title">내 퍼팅 볼스피드 캘리브레이션</h2>
+            <h2 class="section-title">내 퍼팅 10m 캘리브레이션</h2>
             <button id="reset-cal-btn" type="button" class="text-action">표준 복원</button>
           </div>
-          <p class="tip-note">
-            <strong>약간 빠름(2.6m) 평지 10m</strong> 기준 본인의 실제 성공 볼스피드를 맞추면 전체 퍼팅표가 자동 보정됩니다.
-          </p>
+          <p class="tip-note"><strong>약빠(2.6m) 평지 10m</strong> 기준 본인 실측 볼스피드에 맞추면 전체 표가 자동 보정됩니다.</p>
           <div class="ctrl-group">
             <div class="ctrl-head">
               <span class="section-hint">10m 실측 볼스피드</span>
@@ -531,18 +545,7 @@
           </div>
         </div>
 
-        <div class="panel panel-stack">
-          <div class="ctrl-head">
-            <h2 class="section-title">초간단 라운드 미스 트래커</h2>
-            <button id="reset-miss-btn" type="button" class="text-action danger">초기화</button>
-          </div>
-          <div id="miss-buttons" class="grid-3"></div>
-          <div id="miss-summary" class="aim-cell tip-note">
-            샷 미스를 탭해 기록하면 오늘 타수를 가장 많이 잃은 구간을 요약해 드립니다.
-          </div>
-        </div>
-
-        <div class="panel panel-stack">
+        <div class="widget-card">
           <div class="ctrl-head">
             <h2 class="section-title">내 클럽 비거리 (My Bag)</h2>
             <button id="reset-bag-btn" type="button" class="text-action">기본값</button>
@@ -550,18 +553,27 @@
           <div id="bag-grid" class="grid-3"></div>
         </div>
 
-        <div class="panel panel-stack">
+        <div class="widget-card">
+          <div class="ctrl-head">
+            <h2 class="section-title">라운드 미스 트래커</h2>
+            <button id="reset-miss-btn" type="button" class="text-action danger">초기화</button>
+          </div>
+          <div id="miss-buttons" class="grid-3"></div>
+          <div id="miss-summary" class="aim-cell tip-note">샷 미스를 탭하면 오늘 취약 구간을 요약해 드립니다.</div>
+        </div>
+
+        <div class="widget-card">
           <h2 class="section-title">앱 데이터 관리</h2>
-          <p class="tip-note">내 클럽 비거리, 웨지 클락표, 10m 실측 보정값, 라운드 미스 기록을 모두 처음 상태로 되돌립니다.</p>
+          <p class="tip-note">클럽 비거리, 웨지표, 10m 보정값, 미스 기록을 모두 처음 상태로 되돌립니다.</p>
           <button id="reset-all-btn" type="button" class="danger-btn">앱 전체 설정 초기화</button>
         </div>
       </section>
     </main>
   </div>
 
-  <!-- 하단 네비게이션 -->
-  <nav class="bottom-nav" aria-label="메인 메뉴">
-    <div class="bottom-nav-inner">
+  <!-- 플로팅 글래스 캡슐 독 -->
+  <div class="dock-wrap">
+    <nav class="floating-dock" aria-label="메인 메뉴">
       <button type="button" data-tab="putting" class="nav-btn">
         <svg viewBox="0 0 24 24"><circle cx="12" cy="18" r="3"/><path d="M12 15V4l6 3-6 3"/></svg>
         <span>퍼팅</span>
@@ -578,8 +590,8 @@
         <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
         <span>내 설정</span>
       </button>
-    </div>
-  </nav>
+    </nav>
+  </div>
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
