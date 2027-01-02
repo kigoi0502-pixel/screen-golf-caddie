@@ -190,8 +190,30 @@
           </div>
         </div>
 
-        <!-- 서브뷰 3: 거리별 볼스피드 치트시트 -->
+        <!-- 서브뷰 3: 거리별 볼스피드 치트시트 & 1타 자동 보정 -->
         <div id="subview-putt-table" class="subview" hidden>
+          <div class="widget-card">
+            <div class="ctrl-head">
+              <h2 class="section-title">현장 1타 자동 보정</h2>
+              <span id="putt-cal-badge" class="hud-tag sand">표준 100%</span>
+            </div>
+            <div class="grid-2">
+              <button id="putt-quick-over" type="button" class="chip">넘어감 (−4%)</button>
+              <button id="putt-quick-short" type="button" class="chip">짧음 (+4%)</button>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr auto;gap:6px;align-items:end;">
+              <label class="ctrl-group" style="gap:3px;">
+                <span class="section-hint">친 속도 (m/s)</span>
+                <input id="live-cal-speed" type="number" step="0.01" min="0.5" max="10" placeholder="예: 2.60" inputmode="decimal" class="num-input" />
+              </label>
+              <label class="ctrl-group" style="gap:3px;">
+                <span class="section-hint">실제 간 거리 (m)</span>
+                <input id="live-cal-dist" type="number" step="0.1" min="0.5" max="30" placeholder="예: 5.5" inputmode="decimal" class="num-input" />
+              </label>
+              <button id="live-cal-apply" type="button" class="chip" data-active="true" style="padding:0 12px;min-height:36px;">적용</button>
+            </div>
+          </div>
+
           <div class="widget-card">
             <div class="ctrl-head">
               <h2 class="section-title">평지 거리별 볼스피드표</h2>

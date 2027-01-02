@@ -5,6 +5,7 @@
     golfzon_nx: {
       badge: 'NX',
       name: '골프존 투비전 NX',
+      ballSpeedConst: 0.200,
       cupsPerClub: 6,
       cupWidthFactor: 1.0,
       roughLoss: 0.12,
@@ -35,6 +36,7 @@
     golfzon_plus: {
       badge: 'NX+',
       name: '골프존 투비전 NX 플러스',
+      ballSpeedConst: 0.200,
       cupsPerClub: 6,
       cupWidthFactor: 1.0,
       roughLoss: 0.13,
@@ -65,6 +67,7 @@
     kakao_quantum: {
       badge: '퀀텀',
       name: '카카오 프렌즈 스크린 퀀텀',
+      ballSpeedConst: 0.270,
       cupsPerClub: 6,
       cupWidthFactor: 0.68,
       roughLoss: 0.15,
@@ -87,7 +90,7 @@
         }
         return elev >= 0 ? 12 : 10;
       },
-      puttingTip: '카카오 퀀텀은 동일 등급 대비 체감 그린이 약간 빠르고 1컵 폭이 골프존의 약 2/3 느낌입니다. 골프존 감각보다 약 25~30% 덜 보거나 지나가게 치세요.',
+      puttingTip: '카카오 퀀텀은 필드 물리에 가까워 골프존보다 약 18% 낮은 볼스피드로도 충분히 굴러갑니다. 매장마다 차이는 볼스피드표 탭의 1타 자동 보정으로 바로 맞추세요.',
       approachTip: '퀀텀은 러프 페널티(-15%)와 스핀 감소를 현실적으로 반영합니다. 9분할 플레이트 발디딤 경사를 꼭 확인하세요.',
       fairwayTip: '카카오 퀀텀 9개 가변 스윙플레이트는 발끝 경사 구질 변화가 뚜렷하므로 경사지에서 반 클럽 여유를 두세요.'
     }
@@ -139,12 +142,16 @@
     NW: { head: 0.71, cross: -0.71, label: '좌측 맞바람' }
   };
 
+  const DEFAULT_CAL_10M = 4.39;
+
   const defaultState = {
+    calV2: true,
     brand: 'golfzon_plus',
     activeTab: 'putting',
     subTabs: { putt: 'ctrl', app: 'dist', fw: 'wind' },
     matAdjust: 0,
-    calSpeed10m: 4.6,
+    calSpeed10m: DEFAULT_CAL_10M,
+    brandCal: { golfzon_nx: 1.0, golfzon_plus: 1.0, kakao_quantum: 1.0 },
     greenId: 'sfast',
     puttDist: 5.0,
     puttElev: 0.0,
@@ -184,6 +191,11 @@
       const parsed = JSON.parse(raw);
       const merged = Object.assign(JSON.parse(JSON.stringify(defaultState)), parsed);
       merged.subTabs = Object.assign({ putt: 'ctrl', app: 'dist', fw: 'wind' }, parsed.subTabs || {});
+      merged.brandCal = Object.assign({ golfzon_nx: 1.0, golfzon_plus: 1.0, kakao_quantum: 1.0 }, parsed.brandCal || {});
+      if (!parsed.calV2) {
+        merged.calSpeed10m = DEFAULT_CAL_10M;
+        merged.calV2 = true;
+      }
       return merged;
     } catch (e) {
       return JSON.parse(JSON.stringify(defaultState));
@@ -236,11 +248,13 @@
   }
 
   function calcBallSpeed(effDist, stimp) {
-    const baseCal = Math.sqrt(10 / (0.182 * 2.6));
-    const calRatio = state.calSpeed10m / baseCal;
+    const b = getBrand();
+    const k = b.ballSpeedConst || 0.200;
+    const userRatio = state.calSpeed10m / DEFAULT_CAL_10M;
+    const brandRatio = (state.brandCal && state.brandCal[state.brand]) || 1.0;
     const matFactor = 1 + (state.matAdjust / 100);
     const safeDist = Math.max(0.3, effDist);
-    return Math.sqrt(safeDist / (0.182 * stimp)) * calRatio * matFactor;
+    return Math.sqrt(safeDist / (k * stimp)) * userRatio * brandRatio * matFactor;
   }
 
   function renderBrandHeader() {
@@ -410,6 +424,13 @@
     document.getElementById('putt-brand-tip').textContent = b.puttingTip;
 
     renderMatSvg(aimCups, state.cupDir, grid10);
+
+    const calBadge = document.getElementById('putt-cal-badge');
+    if (calBadge) {
+      const totalRatio = (state.calSpeed10m / DEFAULT_CAL_10M) * ((state.brandCal && state.brandCal[state.brand]) || 1.0) * (1 + state.matAdjust / 100);
+      const pct = Math.round(totalRatio * 100);
+      calBadge.textContent = `${b.badge} ${pct}%`;
+    }
 
     const distances = [1, 2, 3, 5, 7, 10, 12, 15, 20];
     const tbody = document.getElementById('putt-cheatsheet-body');
@@ -795,7 +816,7 @@
   }
 
   function renderSettings() {
-    const diffPct = Math.round(((state.calSpeed10m - 4.6) / 4.6) * 100);
+    const diffPct = Math.round(((state.calSpeed10m - DEFAULT_CAL_10M) / DEFAULT_CAL_10M) * 100);
     const diffLabel = diffPct === 0 ? '표준' : (diffPct > 0 ? `+${diffPct}% 강함` : `${diffPct}% 약함`);
     document.getElementById('cal-speed-val').textContent = `${state.calSpeed10m.toFixed(2)} m/s (${diffLabel})`;
     const calSlider = document.getElementById('cal-speed-slider');
@@ -887,7 +908,7 @@
 
   document.getElementById('mat-minus').addEventListener('click', () => {
     tapHaptic();
-    state.matAdjust = Math.max(-10, state.matAdjust - 2);
+    state.matAdjust = Math.max(-30, state.matAdjust - 2);
     saveState();
     renderBrandHeader();
     renderPutting();
@@ -895,7 +916,7 @@
 
   document.getElementById('mat-plus').addEventListener('click', () => {
     tapHaptic();
-    state.matAdjust = Math.min(10, state.matAdjust + 2);
+    state.matAdjust = Math.min(30, state.matAdjust + 2);
     saveState();
     renderBrandHeader();
     renderPutting();
@@ -1228,10 +1249,50 @@
       renderSettings();
     });
   });
+  document.getElementById('putt-quick-over').addEventListener('click', () => {
+    tapHaptic();
+    const cur = (state.brandCal && state.brandCal[state.brand]) || 1.0;
+    state.brandCal[state.brand] = Math.max(0.65, Math.round(cur * 0.96 * 1000) / 1000);
+    saveState();
+    renderPutting();
+    showToast(`${getBrand().badge} 속도 −4% 낮춤 (${Math.round(state.brandCal[state.brand] * 100)}%)`);
+  });
+
+  document.getElementById('putt-quick-short').addEventListener('click', () => {
+    tapHaptic();
+    const cur = (state.brandCal && state.brandCal[state.brand]) || 1.0;
+    state.brandCal[state.brand] = Math.min(1.35, Math.round(cur * 1.04 * 1000) / 1000);
+    saveState();
+    renderPutting();
+    showToast(`${getBrand().badge} 속도 +4% 높임 (${Math.round(state.brandCal[state.brand] * 100)}%)`);
+  });
+
+  document.getElementById('live-cal-apply').addEventListener('click', () => {
+    tapHaptic();
+    const vHit = parseFloat(document.getElementById('live-cal-speed').value);
+    const dRolled = parseFloat(document.getElementById('live-cal-dist').value);
+    if (!vHit || !dRolled || vHit <= 0.3 || dRolled <= 0.3) {
+      showToast('친 속도와 실제 간 거리를 입력해 주세요');
+      return;
+    }
+    const b = getBrand();
+    const g = getGreen();
+    const k = b.ballSpeedConst || 0.200;
+    const userRatio = state.calSpeed10m / DEFAULT_CAL_10M;
+    const basePred = Math.sqrt(dRolled / (k * g.stimp)) * userRatio;
+    const nextBrandCal = Math.min(1.4, Math.max(0.6, Math.round((vHit / basePred) * 1000) / 1000));
+    state.brandCal[state.brand] = nextBrandCal;
+    state.matAdjust = 0;
+    saveState();
+    renderAll();
+    showToast(`${b.badge} 1타 실측 보정 완료 (${Math.round(nextBrandCal * 100)}%)`);
+  });
+
   document.getElementById('reset-cal-btn').addEventListener('click', () => {
     tapHaptic();
-    state.calSpeed10m = 4.6;
+    state.calSpeed10m = DEFAULT_CAL_10M;
     state.matAdjust = 0;
+    state.brandCal = { golfzon_nx: 1.0, golfzon_plus: 1.0, kakao_quantum: 1.0 };
     saveState();
     renderAll();
     showToast('퍼팅 캘리브레이션을 표준으로 복원했습니다');
