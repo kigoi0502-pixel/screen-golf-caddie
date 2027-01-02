@@ -351,12 +351,16 @@
 
     const signElev = elev >= 0 ? `+${elevAdj.toFixed(2)}` : `${elevAdj.toFixed(2)}`;
     const extraStr = (fringeAdj ? ' +프린지' : '') + (attackDistAdj ? ` +공격${attackDistAdj}` : '');
-    document.getElementById('putt-formula-badge').textContent = `${dist.toFixed(1)}m (${signElev}m, ×${mult})${extraStr}`;
+    document.getElementById('putt-formula-badge').textContent = `${dist.toFixed(2)}m (${signElev}m, ×${mult})${extraStr}`;
 
-    document.getElementById('putt-dist-val').textContent = `${dist.toFixed(1)} m`;
+    document.getElementById('putt-dist-val').textContent = `${dist.toFixed(2)} m`;
     const distSlider = document.getElementById('putt-dist-slider');
     distSlider.value = dist;
     updateSliderFill(distSlider);
+    const distInput = document.getElementById('putt-dist-input');
+    if (distInput && document.activeElement !== distInput) {
+      distInput.value = dist.toFixed(2);
+    }
 
     const elevEl = document.getElementById('putt-elev-val');
     elevEl.textContent = elev === 0 ? '0.00 m' : (elev > 0 ? `+${elev.toFixed(2)} m` : `${elev.toFixed(2)} m`);
@@ -472,7 +476,7 @@
     updateSliderFill(appDistSlider);
 
     const appElevEl = document.getElementById('app-elev-val');
-    appElevEl.textContent = elev === 0 ? '0 m' : (elev > 0 ? `+${elev} m` : `${elev} m`);
+    appElevEl.textContent = elev === 0 ? '0.00 m' : (elev > 0 ? `+${elev.toFixed(2)} m` : `${elev.toFixed(2)} m`);
     appElevEl.classList.toggle('is-up', elev > 0);
     appElevEl.classList.toggle('is-down', elev < 0);
     const appElevSlider = document.getElementById('app-elev-slider');
@@ -797,6 +801,10 @@
     const calSlider = document.getElementById('cal-speed-slider');
     calSlider.value = state.calSpeed10m;
     updateSliderFill(calSlider);
+    const calInput = document.getElementById('cal-speed-input');
+    if (calInput && document.activeElement !== calInput) {
+      calInput.value = state.calSpeed10m.toFixed(2);
+    }
 
     const missBox = document.getElementById('miss-buttons');
     missBox.innerHTML = '';
@@ -958,15 +966,23 @@
 
   // Putting Bindings
   document.getElementById('putt-dist-slider').addEventListener('input', e => {
-    state.puttDist = Number(e.target.value);
+    state.puttDist = Math.round(Number(e.target.value) * 100) / 100;
     saveState();
     renderPutting();
+  });
+  document.getElementById('putt-dist-input').addEventListener('change', e => {
+    const parsed = parseFloat(e.target.value);
+    if (!Number.isNaN(parsed)) {
+      state.puttDist = Math.min(25, Math.max(0.5, Math.round(parsed * 100) / 100));
+      saveState();
+      renderPutting();
+    }
   });
   document.querySelectorAll('.putt-step-btn').forEach(btn => {
     btn.addEventListener('click', () => {
       tapHaptic();
       const delta = Number(btn.dataset.puttDist);
-      state.puttDist = Math.min(25, Math.max(1, Math.round((state.puttDist + delta) * 2) / 2));
+      state.puttDist = Math.min(25, Math.max(0.5, Math.round((state.puttDist + delta) * 100) / 100));
       saveState();
       renderPutting();
     });
@@ -1046,7 +1062,7 @@
     });
   });
   document.getElementById('app-elev-slider').addEventListener('input', e => {
-    state.appElev = Number(e.target.value);
+    state.appElev = Math.round(Number(e.target.value) * 100) / 100;
     saveState();
     renderApproach();
   });
@@ -1188,10 +1204,29 @@
 
   // Settings Bindings
   document.getElementById('cal-speed-slider').addEventListener('input', e => {
-    state.calSpeed10m = Number(e.target.value);
+    state.calSpeed10m = Math.round(Number(e.target.value) * 100) / 100;
     saveState();
     renderPutting();
     renderSettings();
+  });
+  document.getElementById('cal-speed-input').addEventListener('change', e => {
+    const parsed = parseFloat(e.target.value);
+    if (!Number.isNaN(parsed)) {
+      state.calSpeed10m = Math.min(5.3, Math.max(3.9, Math.round(parsed * 100) / 100));
+      saveState();
+      renderPutting();
+      renderSettings();
+    }
+  });
+  document.querySelectorAll('.cal-step-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      tapHaptic();
+      const delta = Number(btn.dataset.calDelta);
+      state.calSpeed10m = Math.min(5.3, Math.max(3.9, Math.round((state.calSpeed10m + delta) * 100) / 100));
+      saveState();
+      renderPutting();
+      renderSettings();
+    });
   });
   document.getElementById('reset-cal-btn').addEventListener('click', () => {
     tapHaptic();
